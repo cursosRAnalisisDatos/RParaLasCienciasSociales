@@ -331,13 +331,7 @@ Ejemplos:
 -   Temperatura.
 -   Tiempo.
 -   Ingresos, cuando se consideran en una escala continua.
-
-## Escalas de medición
-
-Además de distinguir entre variables cualitativas y cuantitativas, es
-importante identificar la escala de medición utilizada.
-
-Existen cuatro escalas fundamentales:
+  
 
 ## Escalas de medición
 
