@@ -645,12 +645,17 @@ $$
 $$
 
 La media es:
-$$
-\[ `\bar`{=tex}{x} = `\frac{18+20+21+22+24}{5}`{=tex} \]
+La media es:
 
-\[ `\bar`{=tex}{x} = `\frac{105}{5}`{=tex}=21 \]
 $$
-La edad promedio es de 21 años.
+\bar{x} = \frac{18+20+21+22+24}{5}
+$$
+
+$$
+\bar{x} = \frac{105}{5} = 21
+$$
+
+La edad promedio es de 21 años.La edad promedio es de 21 años.
 
 ### Cálculo en R
 
