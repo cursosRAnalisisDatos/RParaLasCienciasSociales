@@ -22,6 +22,8 @@ En este módulo estudiaremos los fundamentos de la estadística
 descriptiva y la probabilidad, así como su aplicación mediante el
 lenguaje R.
 
+[Una visión histórica](modulo6.md)
+
 ## Objetivos de aprendizaje
 
 Al finalizar este módulo, el estudiante será capaz de:
