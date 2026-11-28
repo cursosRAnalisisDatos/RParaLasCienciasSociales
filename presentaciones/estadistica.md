@@ -1489,13 +1489,11 @@ $$
 
 Donde:
 
-$$
--   (n): número de experimentos.
--   (p): probabilidad de éxito en cada experimento.
--   (X): número de éxitos obtenidos.
-$$
+-   $(n)$: número de experimentos.
+-   $(p)$: probabilidad de éxito en cada experimento.
+-   $(X)$: número de éxitos obtenidos.
 
-### Ejemplo
+###  Ejemplo
 
 Supongamos que una encuesta tiene una probabilidad del 60 % de que una
 persona responda afirmativamente a determinada pregunta.
