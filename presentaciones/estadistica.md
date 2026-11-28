@@ -1502,11 +1502,12 @@ Si entrevistamos a cinco personas, podemos estudiar la probabilidad de
 obtener exactamente tres respuestas afirmativas.
 
 Tenemos:
-$$
-\[ n=5 \]
 
-\[ p=0.6 \]
 $$
+[ n=5 ]
+[ p=0.6 ]
+$$
+
 La distribución binomial permite calcular esa probabilidad.
 
 ### Funciones binomiales en R
