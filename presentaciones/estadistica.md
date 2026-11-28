@@ -479,6 +479,7 @@ Donde:
 -   $$(N)$$: número total de observaciones.
    
   Por ejemplo, para Sociología:
+
 $$
 h_i = \frac{5}{10} = 0.5
 $$
