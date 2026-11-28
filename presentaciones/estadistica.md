@@ -681,6 +681,7 @@ Si el número de observaciones es impar, la mediana corresponde al valor
 central.
 
 Ejemplo:
+
 $$
 \[ 12, 15, 18, 20, 25 \]
 $$
