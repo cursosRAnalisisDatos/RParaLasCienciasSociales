@@ -469,20 +469,18 @@ Se calcula dividiendo la frecuencia absoluta entre el número total de
 observaciones.
 
 $$
-\[ h_i = `\frac{f_i}{N}`{=tex} \]
+h_i = \frac{f_i}{N}
 $$
 
 Donde:
 
-$$
--   (h_i): frecuencia relativa.
--   (f_i): frecuencia absoluta.
--   (N): número total de observaciones.
-$$
-  
+-   $$(h_i)$$: frecuencia relativa.
+-   $$(f_i)$$: frecuencia absoluta.
+-   $$(N)$$: número total de observaciones.
+   
   Por ejemplo, para Sociología:
 $$
-\[ h_i = `\frac{5}{10}`{=tex} = 0.5 \]
+h_i = \frac{5}{10} = 0.5
 $$
 
 Esto significa que el 50 % de los estudiantes seleccionó Sociología.
