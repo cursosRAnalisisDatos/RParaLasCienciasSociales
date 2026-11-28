@@ -1408,7 +1408,7 @@ variable aleatoria X que represente el número de caras obtenidas.
 Los valores posibles de $X$ son:
 
 $$
-X = {0,1,2,3}
+X = \lbrace 0,1,2,3 \rbrace
 $$
 
 La variable aleatoria permite estudiar la probabilidad de obtener cada
