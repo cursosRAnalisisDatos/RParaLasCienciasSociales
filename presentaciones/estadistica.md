@@ -844,10 +844,10 @@ R = X_{\max} - X_{\min}
 $$
 
 Ejemplo:
-$
+$$
 [ 5, 8, 10, 12, 15 ]
 [ R = 15-5=10 ]
-$
+$$
 El rango es 10.
 
 ### Cálculo en R
