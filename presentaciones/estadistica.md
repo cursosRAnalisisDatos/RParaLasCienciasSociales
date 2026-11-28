@@ -1323,7 +1323,6 @@ conjunto.
 
 ``` r
 dado <- c(1, 2, 3, 4, 5, 6)
-
 sample(dado, size = 1)
 ```
 
@@ -1363,9 +1362,7 @@ ejecuta nuevamente el código con la misma semilla.
 
 ``` r
 numeros_pares <- lanzamientos %% 2 == 0
-
 probabilidad <- mean(numeros_pares)
-
 probabilidad
 ```
 
@@ -1588,7 +1585,6 @@ Donde:
 
 
   ### Ejemplo
-
 Supongamos que las calificaciones de un examen siguen aproximadamente
 una distribución normal con:
 
@@ -1636,7 +1632,7 @@ de la media.
 
 R cuenta con cuatro funciones principales:
 
-  | Función | Descripción |
+| Función | Descripción |
 |---|---|
 | `dnorm()` | Calcula la densidad de probabilidad en un punto. |
 | `pnorm()` | Calcula la probabilidad acumulada hasta un valor. |
@@ -1716,164 +1712,6 @@ trabajando con una muestra aleatoria.
 
 Esto permite comprender la relación entre una distribución teórica y los
 datos que podemos obtener mediante simulaciones.
-
-------------------------------------------------------------------------
-
-# 6.8. Actividad integradora
-
-## Análisis estadístico de un conjunto de datos sociales
-
-El propósito de esta actividad es integrar los conceptos estudiados
-mediante el análisis de un conjunto de datos relacionado con algún
-fenómeno social.
-
-Podemos utilizar información sobre:
-
--   Características demográficas.
--   Condiciones educativas.
--   Ingresos y empleo.
--   Participación política.
--   Condiciones de vida.
--   Desigualdad social.
-
-### Ejemplo de conjunto de datos
-
-Crearemos una pequeña base de datos ficticia con información de diez
-personas.
-
-``` r
-personas <- data.frame(
-  edad = c(19, 22, 25, 21, 28,
-           32, 24, 26, 35, 23),
-
-  escolaridad = c(
-    "Bachillerato", "Universidad",
-    "Universidad", "Bachillerato",
-    "Posgrado", "Universidad",
-    "Universidad", "Bachillerato",
-    "Posgrado", "Universidad"
-  ),
-
-  empleo = c(
-    "No", "Si", "Si", "No", "Si",
-    "Si", "No", "Si", "Si", "No"
-  ),
-
-  ingreso = c(
-    5000, 12000, 15000, 6000, 25000,
-    18000, 7000, 14000, 30000, 8000
-  )
-)
-```
-
-### 1. Exploración de los datos
-
-``` r
-str(personas)
-
-summary(personas)
-```
-
-Identificar las variables y distinguir cuáles son cualitativas y cuáles
-cuantitativas.
-
-### 2. Distribuciones de frecuencias
-
-Obtener la distribución de frecuencias de la escolaridad:
-
-``` r
-table(personas$escolaridad)
-```
-
-Calcular los porcentajes:
-
-``` r
-prop.table(table(personas$escolaridad)) * 100
-```
-
-### 3. Medidas de tendencia central
-
-Calcular la edad promedio:
-
-``` r
-mean(personas$edad)
-```
-
-Obtener la mediana de los ingresos:
-
-``` r
-median(personas$ingreso)
-```
-
-Identificar la categoría de empleo más frecuente:
-
-``` r
-table(personas$empleo)
-```
-
-### 4. Medidas de dispersión
-
-Calcular la desviación estándar de los ingresos:
-
-``` r
-sd(personas$ingreso)
-```
-
-Obtener los cuartiles:
-
-``` r
-quantile(personas$ingreso)
-```
-
-Calcular el rango intercuartílico:
-
-``` r
-IQR(personas$ingreso)
-```
-
-### 5. Interpretación
-
-Responder las siguientes preguntas:
-
--   ¿Cuál es la edad promedio de las personas?
--   ¿Qué nivel de escolaridad aparece con mayor frecuencia?
--   ¿Qué proporción de las personas tiene empleo?
--   ¿Cuál es el ingreso mediano?
--   ¿Existe mucha variabilidad en los ingresos?
--   ¿Por qué podría ser más conveniente utilizar la mediana que la media
-    para describir los ingresos?
-
-### 6. Simulación de probabilidad
-
-Supongamos que queremos estudiar un fenómeno hipotético en el que la
-probabilidad de que una persona participe en determinada actividad es de
-0.4.
-
-Simularemos 100 observaciones:
-
-``` r
-set.seed(123)
-
-participacion <- rbinom(
-  n = 100,
-  size = 1,
-  prob = 0.4
-)
-
-table(participacion)
-
-mean(participacion)
-```
-
-En este ejemplo:
-
--   0 representa que la persona no participa.
--   1 representa que la persona participa.
-
-La media de la variable representa la proporción de participantes en la
-simulación.
-
-Comparar el resultado obtenido con la probabilidad teórica de 0.4.
 
 ------------------------------------------------------------------------
 
