@@ -781,13 +781,6 @@ names(frecuencias)[frecuencias == max(frecuencias)]
 ## Comparación de las medidas de tendencia central
 
 Las tres medidas proporcionan información diferente.
-
-| Medida | Característica | Sensibilidad a valores extremos |
-|:---|:---|:---|
-| **Media** | Promedio de los valores. | Alta. |
-| **Mediana** | Valor central de los datos ordenados. | Baja. |
-| **Moda** | Valor o categoría más frecuente. | No depende de la magnitud de los valores. |
-
 Consideremos los siguientes ingresos mensuales:
 
 ``` r
@@ -833,14 +826,11 @@ observaciones.
 Por ejemplo, consideremos las calificaciones de dos grupos:
 
 **Grupo A:**
-$$
-\[ 8, 8, 9, 9, 10 \]
-$$
+$[ 8, 8, 9, 9, 10 ]$
 
 **Grupo B:**
-$$
-\[ 5, 7, 9, 11, 12 \]
-$$
+$[ 5, 7, 9, 11, 12 ]$
+
 Ambos grupos tienen una media de 8.8, pero sus valores presentan
 diferentes niveles de dispersión.
 
@@ -848,15 +838,16 @@ diferentes niveles de dispersión.
 
 El rango es la diferencia entre el valor máximo y el valor mínimo de un
 conjunto de datos.
-$$
-\[ R = X\_{`\max`{=tex}} - X\_{`\min`{=tex}} \]
-$$
-Ejemplo:
-$$
-\[ 5, 8, 10, 12, 15 \]
 
-\[ R = 15-5=10 \]
 $$
+R = X_{\max} - X_{\min}
+$$
+
+Ejemplo:
+$
+[ 5, 8, 10, 12, 15 ]
+[ R = 15-5=10 ]
+$
 El rango es 10.
 
 ### Cálculo en R
