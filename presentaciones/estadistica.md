@@ -1384,6 +1384,7 @@ un número par:
 $$
 [ P(A)=0.5 ]
 $$
+
 ------------------------------------------------------------------------
 
 # 6.7. Variables aleatorias y distribuciones de probabilidad
