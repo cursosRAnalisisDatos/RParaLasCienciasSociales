@@ -898,16 +898,16 @@ depende de si trabajamos con una población o una muestra.
 Cuando disponemos de todos los elementos de una población, la varianza
 se calcula mediante:
 $$
-\[ `\sigma`{=tex}\^2 = `\frac{\sum_{i=1}^{N}(x_i-\mu)^2}{N}`{=tex} \]
+\sigma^2 = \frac{\sum_{i=1}^{N}(x_i-\mu)^2}{N}
 $$
-Donde:
-$$
--   (`\sigma`{=tex}\^2): varianza poblacional.
--   (x_i): cada observación.
--   (`\mu`{=tex}): media poblacional.
--   (N): número de elementos de la población.
 
-$$
+Donde:
+
+- $\sigma^2$: varianza poblacional.
+- $x_i$: cada observación.
+- $\mu$: media poblacional.
+- $N$: número de elementos de la población.
+  
 ### Varianza muestral
 
 Cuando trabajamos con una muestra, se utiliza:
