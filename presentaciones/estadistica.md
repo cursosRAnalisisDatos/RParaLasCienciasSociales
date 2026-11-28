@@ -1623,11 +1623,11 @@ $$
 
 Entonces:
 
-  Intervalo     Porcentaje aproximado
-  ----------- -----------------------
-  70 a 90                        68 %
-  60 a 100                       95 %
-  50 a 110                     99.7 %
+| Intervalo | Porcentaje aproximado |
+|---|---:|
+| 70 a 90 | 68 % |
+| 60 a 100 | 95 % |
+| 50 a 110 | 99.7 % |
 
 Esta regla permite comprender cómo se concentran los valores alrededor
 de la media.
@@ -1636,12 +1636,12 @@ de la media.
 
 R cuenta con cuatro funciones principales:
 
-  Función     Descripción
-  ----------- ----------------------------------------------------
-  `dnorm()`   Calcula la densidad de probabilidad en un punto.
-  `pnorm()`   Calcula la probabilidad acumulada hasta un valor.
-  `qnorm()`   Obtiene cuantiles de la distribución normal.
-  `rnorm()`   Genera valores aleatorios con distribución normal.
+  | Función | Descripción |
+|---|---|
+| `dnorm()` | Calcula la densidad de probabilidad en un punto. |
+| `pnorm()` | Calcula la probabilidad acumulada hasta un valor. |
+| `qnorm()` | Obtiene cuantiles de la distribución normal. |
+| `rnorm()` | Genera valores aleatorios con distribución normal. |
 
 **Probabilidad de obtener una calificación menor o igual a 90:**
 
