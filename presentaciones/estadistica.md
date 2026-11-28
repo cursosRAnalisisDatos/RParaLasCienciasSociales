@@ -1488,11 +1488,11 @@ X \sim \text{Bin}(n,p)
 $$
 
 Donde:
+
 $$
 -   (n): número de experimentos.
 -   (p): probabilidad de éxito en cada experimento.
 -   (X): número de éxitos obtenidos.
-
 $$
 
 ### Ejemplo
