@@ -1140,13 +1140,13 @@ un experimento aleatorio.
 Se representa generalmente mediante la letra:
 
 $$
-\[ `\Omega`{=tex} \]
+\Omega
 $$
 
-Por ejemplo, al lanzar un dado de seis caras:
+Por ejemplo, al lanzar un dado de seis caras, el espacio muestral está formado por los seis resultados posibles:
 
 $$
-\[ `\Omega `{=tex}= {1,2,3,4,5,6} \]
+\Omega = \{1,2,3,4,5,6\}
 $$
 
 El espacio muestral contiene todos los resultados posibles.
