@@ -946,7 +946,7 @@ Esto permite distinguir entre ambos procedimientos.
 La desviación estándar es la raíz cuadrada de la varianza.
 
 $$
-\[ s = `\sqrt{s^2}`{=tex} \]
+s = \sqrt{s^2}
 $$
 
 Su ventaja es que se expresa en las mismas unidades que los datos
