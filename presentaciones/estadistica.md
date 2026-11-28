@@ -491,7 +491,7 @@ Esto significa que el 50 % de los estudiantes seleccionó Sociología.
 La frecuencia porcentual expresa la frecuencia relativa en términos de
 porcentaje.
 
-$\[ p_i = h_i `\times 100`{=tex} \]$
+$p_i = h_i \times 100$
 
 Por ejemplo:
 
