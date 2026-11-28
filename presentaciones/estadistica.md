@@ -1617,7 +1617,9 @@ En una distribución normal se cumple aproximadamente que:
 
 Por ejemplo, si:
 
-\[ `\mu=80`{=tex},`\quad `{=tex}`\sigma=10`{=tex} \]
+$$
+\mu = 80, \quad \sigma = 10
+$$
 
 Entonces:
 
