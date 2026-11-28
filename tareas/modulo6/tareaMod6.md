@@ -97,9 +97,9 @@ Define los eventos:
 
 **15.** Determina si A y B son independientes. Comprueba si se cumple la igualdad:
 
-\[
+$$
 P(A \cap B) = P(A) \times P(B)
-\]
+$$
 
 Explica tu conclusión en el contexto de los datos.
 
@@ -326,8 +326,8 @@ mean(B)
 
 Resultados:
 
-- `P(A) = 7/12 = 0.5833`.
-- `P(B) = 6/12 = 0.5`.
+- `$P(A) = \frac{7}{12} \approx 0.5833$`.
+- `$P(B) = \frac{6}{12} = 0.5$`.
 
 La probabilidad de seleccionar a una persona que utiliza transporte público es aproximadamente 58.33 %. La probabilidad de seleccionar a una persona cuyo traslado dura más de 30 minutos es 50 %.
 
@@ -339,9 +339,9 @@ mean(A & B)
 
 Resultado:
 
-\[
+$$
 P(A \cap B) = \frac{6}{12} = 0.5
-\]
+$$
 
 La probabilidad de que una persona utilice transporte público y tarde más de 30 minutos es 50 %.
 
@@ -353,9 +353,9 @@ mean(A | B)
 
 Resultado:
 
-\[
+$$
 P(A \cup B) = \frac{7}{12} \approx 0.5833
-\]
+$$
 
 La probabilidad de que una persona utilice transporte público o tarde más de 30 minutos es aproximadamente 58.33 %.
 
@@ -367,9 +367,9 @@ mean(!A)
 
 Resultado:
 
-\[
+$$
 P(A^c) = \frac{5}{12} \approx 0.4167
-\]
+$$
 
 La probabilidad de seleccionar a una persona que no utiliza transporte público es aproximadamente 41.67 %.
 
@@ -377,19 +377,19 @@ La probabilidad de seleccionar a una persona que no utiliza transporte público 
 
 Para que los eventos sean independientes debe cumplirse:
 
-\[
+$$
 P(A \cap B) = P(A) \times P(B)
-\]
+$$
 
 Sustituimos:
 
-\[
+$$
 0.5 \neq 0.5833 \times 0.5
-\]
+$$
 
-\[
+$$
 0.5 \neq 0.2917
-\]
+$$
 
 Por lo tanto, **los eventos no son independientes en estos datos**.
 
@@ -397,8 +397,8 @@ Por lo tanto, **los eventos no son independientes en estos datos**.
 
 Se considera una distribución binomial con:
 
-- Número de ensayos: \(n = 6\).
-- Probabilidad de éxito: \(p = 0.4\).
+- Número de ensayos: $n = 6$.
+- Probabilidad de éxito: $p = 0.4$.
 
 ### Respuesta 16
 
@@ -408,9 +408,9 @@ dbinom(2, size = 6, prob = 0.4)
 
 Resultado:
 
-\[
+$$
 P(X=2) = 0.31104
-\]
+$$
 
 La probabilidad de que exactamente dos estudiantes utilicen transporte público es **31.104 %**.
 
@@ -422,9 +422,9 @@ pbinom(2, size = 6, prob = 0.4)
 
 Resultado:
 
-\[
+$$
 P(X \leq 2) = 0.54432
-\]
+$$
 
 La probabilidad de que como máximo dos estudiantes utilicen transporte público es **54.432 %**.
 
@@ -464,9 +464,9 @@ pnorm(45, mean = 35, sd = 10)
 
 Resultado aproximado:
 
-\[
+$$
 P(X \leq 45) = 0.8413
-\]
+$$
 
 La probabilidad de que un estudiante tarde 45 minutos o menos es aproximadamente **84.13 %**.
 
@@ -479,9 +479,9 @@ pnorm(45, mean = 35, sd = 10) -
 
 Resultado aproximado:
 
-\[
+$$
 P(25 \leq X \leq 45) = 0.6827
-\]
+$$
 
 La probabilidad de que el traslado dure entre 25 y 45 minutos es aproximadamente **68.27 %**.
 
@@ -493,9 +493,9 @@ qnorm(0.90, mean = 35, sd = 10)
 
 Resultado aproximado:
 
-\[
+$$
 X_{0.90} = 47.82
-\]
+$$
 
 El percentil 90 corresponde aproximadamente a 47.82 minutos. Esto significa que el 90 % de los tiempos de la distribución se encuentra por debajo de ese valor.
 
