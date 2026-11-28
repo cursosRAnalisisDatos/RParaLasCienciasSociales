@@ -944,9 +944,11 @@ Esto permite distinguir entre ambos procedimientos.
 ## Desviación estándar
 
 La desviación estándar es la raíz cuadrada de la varianza.
+
 $$
 \[ s = `\sqrt{s^2}`{=tex} \]
 $$
+
 Su ventaja es que se expresa en las mismas unidades que los datos
 originales.
 
@@ -1005,9 +1007,11 @@ El rango intercuartílico mide la dispersión del 50 % central de los
 datos.
 
 Se calcula mediante:
+
 $$
 \[ RIC = Q3-Q1 \]
 $$
+
 Donde:
 
 -   Q1: primer cuartil.
@@ -1134,13 +1138,17 @@ El espacio muestral es el conjunto de todos los resultados posibles de
 un experimento aleatorio.
 
 Se representa generalmente mediante la letra:
+
 $$
 \[ `\Omega`{=tex} \]
 $$
+
 Por ejemplo, al lanzar un dado de seis caras:
+
 $$
 \[ `\Omega `{=tex}= {1,2,3,4,5,6} \]
 $$
+
 El espacio muestral contiene todos los resultados posibles.
 
 ## Eventos o sucesos
@@ -1149,13 +1157,17 @@ Un evento es un subconjunto del espacio muestral.
 
 Por ejemplo, al lanzar un dado, podemos definir el evento A como obtener
 un número par:
+
 $$
-\[ A = {2,4,6} \]
+[ A = {2,4,6} ]
 $$
+
 El evento B puede representar obtener un número mayor que cuatro:
+
 $$
-\[ B = {5,6} \]
+[ B = {5,6} ]
 $$
+
 Los eventos pueden clasificarse de diferentes maneras.
 
 **Eventos simples:** contienen un solo resultado.
@@ -1183,9 +1195,11 @@ La probabilidad representa una medida numérica de la posibilidad de que
 ocurra un evento.
 
 Sus valores se encuentran entre 0 y 1:
+
 $$
-\[ 0 `\leq `{=tex}P(A) `\leq 1`{=tex} \]
+0 \leq P(A) \leq 1
 $$
+
 Donde:
 
 -   0 representa un evento imposible.
@@ -1193,25 +1207,29 @@ Donde:
 -   Los valores intermedios representan distintos grados de posibilidad.
 
 Por ejemplo:
+
 $$
-\[ P(A)=0.5 \]
+[ P(A)=0.5 ]
 $$
+
 Representa una probabilidad del 50 %.
 
 ## Probabilidad clásica
 
 Cuando todos los resultados posibles son igualmente probables, podemos
 calcular la probabilidad de un evento mediante:
+
 $$
-\[
-P(A)=`\frac{\text{Resultados favorables}}{\text{Resultados posibles}}`{=tex}
-\]
+P(A) = \frac{\text{Resultados favorables}}{\text{Resultados posibles}}
 $$
+
 Por ejemplo, al lanzar un dado justo, la probabilidad de obtener un
 número par es:
+
 $$
-\[ P(A)=`\frac{3}{6}`{=tex}=0.5 \]
+P(A) = \frac{3}{6} = 0.5
 $$
+
 Por lo tanto, existe una probabilidad del 50 % de obtener un número par.
 
 ## Probabilidad frecuencial o empírica
@@ -1220,16 +1238,18 @@ La probabilidad frecuencial se estima a partir de la proporción de veces
 que ocurre un evento cuando repetimos un experimento.
 
 Se expresa mediante:
+
 $$
-\[
-P(A)`\approx`{=tex}`\frac{\text{Número de veces que ocurre A}}{\text{Número total de experimentos}}`{=tex}
-\]
+P(A) \approx \frac{\text{Número de veces que ocurre A}}{\text{Número total de experimentos}}
 $$
+
 Por ejemplo, si lanzamos una moneda 100 veces y obtenemos 53 caras, la
 probabilidad empírica de obtener cara es:
+
 $$
-\[ P(`\text{cara}`{=tex})=`\frac{53}{100}`{=tex}=0.53 \]
+P(\text{cara}) = \frac{53}{100} = 0.53
 $$
+
 A diferencia de la probabilidad teórica, la probabilidad empírica puede
 variar entre experimentos.
 
@@ -1248,9 +1268,11 @@ La unión de dos eventos representa la ocurrencia de al menos uno de
 ellos.
 
 Se representa mediante:
+
 $$
 \[ A `\cup `{=tex}B \]
 $$
+
 Su probabilidad se calcula mediante:
 $$
 \[ P(A`\cup `{=tex}B)=P(A)+P(B)-P(A`\cap `{=tex}B) \]
