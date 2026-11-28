@@ -693,8 +693,7 @@ promedio de los dos valores centrales.
 
 Ejemplo:
 
-$$
-[ 12, 15, 18, 20 ]
+$[ 12, 15, 18, 20 ]$
 
 $$
 Me = \frac{15+18}{2} = 16.5
@@ -788,6 +787,7 @@ Las tres medidas proporcionan información diferente.
 | **Media** | Promedio de los valores. | Alta. |
 | **Mediana** | Valor central de los datos ordenados. | Baja. |
 | **Moda** | Valor o categoría más frecuente. | No depende de la magnitud de los valores. |
+
 Consideremos los siguientes ingresos mensuales:
 
 ``` r
