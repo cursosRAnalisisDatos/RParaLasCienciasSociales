@@ -1405,10 +1405,7 @@ cada resultado posible de un experimento aleatorio.
 Por ejemplo, si lanzamos una moneda tres veces, podemos definir una
 variable aleatoria X que represente el número de caras obtenidas.
 
-Los valores posibles de X son:
-$$
-\[ X={0,1,2,3} \]
-$$
+Los valores posibles de X son: $[ X={0,1,2,3} ]$
 
 La variable aleatoria permite estudiar la probabilidad de obtener cada
 uno de esos valores.
