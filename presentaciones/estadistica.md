@@ -683,7 +683,7 @@ central.
 Ejemplo:
 
 $$
-\[ 12, 15, 18, 20, 25 \]
+[ 12, 15, 18, 20, 25 ]
 $$
 
 La mediana es 18.
@@ -694,12 +694,14 @@ promedio de los dos valores centrales.
 Ejemplo:
 
 $$
-\[ 12, 15, 18, 20 \]
+[ 12, 15, 18, 20 ]
 
-\[ Me = `\frac{15+18}{2}`{=tex}=16.5 \]
+$$
+Me = \frac{15+18}{2} = 16.5
+$$
 
 La mediana es 16.5.
-$$
+
 
 ### Cálculo en R
 
