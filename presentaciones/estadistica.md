@@ -897,6 +897,7 @@ depende de si trabajamos con una población o una muestra.
 
 Cuando disponemos de todos los elementos de una población, la varianza
 se calcula mediante:
+
 $$
 \sigma^2 = \frac{\sum_{i=1}^{N}(x_i-\mu)^2}{N}
 $$
