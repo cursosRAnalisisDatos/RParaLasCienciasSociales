@@ -1484,7 +1484,7 @@ condiciones:
 La distribución binomial se representa mediante:
 
 $$
-X \sim \operatorname{Bin}(n,p)
+X \sim \text{Bin}(n,p)
 $$
 
 Donde:
