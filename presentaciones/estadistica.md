@@ -1482,6 +1482,7 @@ condiciones:
 4.  Los experimentos son independientes.
 
 La distribución binomial se representa mediante:
+
 $$
 X \sim \operatorname{Bin}(n,p)
 $$
