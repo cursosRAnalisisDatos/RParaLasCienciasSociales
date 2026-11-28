@@ -495,9 +495,7 @@ $p_i = h_i \times 100$
 
 Por ejemplo:
 
-$
-0.5 \times 100 = 50\%
-$
+$0.5 \times 100 = 50\%$
 
 ## Frecuencia acumulada
 
