@@ -1504,8 +1504,11 @@ obtener exactamente tres respuestas afirmativas.
 Tenemos:
 
 $$
-[ n=5 ]
-[ p=0.6 ]
+n = 5
+$$
+
+$$
+p = 0.6
 $$
 
 La distribución binomial permite calcular esa probabilidad.
@@ -1515,23 +1518,12 @@ La distribución binomial permite calcular esa probabilidad.
 R cuenta con cuatro funciones principales para trabajar con esta
 distribución:
 
-  -----------------------------------------------------------------------
-  Función                             Descripción
-  ----------------------------------- -----------------------------------
-  `dbinom()`                          Calcula la probabilidad de obtener
-                                      exactamente un número determinado
-                                      de éxitos.
-
-  `pbinom()`                          Calcula la probabilidad acumulada
-                                      hasta un número determinado de
-                                      éxitos.
-
-  `qbinom()`                          Obtiene cuantiles de la
-                                      distribución binomial.
-
-  `rbinom()`                          Genera valores aleatorios siguiendo
-                                      una distribución binomial.
-  -----------------------------------------------------------------------
+| Función | Descripción |
+|---|---|
+| `dbinom()` | Calcula la probabilidad de obtener exactamente un número determinado de éxitos. |
+| `pbinom()` | Calcula la probabilidad acumulada hasta un número determinado de éxitos. |
+| `qbinom()` | Obtiene cuantiles de la distribución binomial. |
+| `rbinom()` | Genera valores aleatorios siguiendo una distribución binomial. |
 
 **Probabilidad de obtener exactamente tres éxitos:**
 
