@@ -1264,42 +1264,50 @@ relaciones.
 
 ### Unión
 
-La unión de dos eventos representa la ocurrencia de al menos uno de
-ellos.
+La unión de dos eventos representa la ocurrencia de al menos uno de ellos. Es decir, ocurre el evento A, el evento B o ambos.
 
 Se representa mediante:
 
 $$
-\[ A `\cup `{=tex}B \]
+A \cup B
 $$
 
 Su probabilidad se calcula mediante:
+
 $$
-\[ P(A`\cup `{=tex}B)=P(A)+P(B)-P(A`\cap `{=tex}B) \]
+P(A \cup B) = P(A) + P(B) - P(A \cap B)
 $$
+
 ### Intersección
 
-La intersección representa la ocurrencia simultánea de dos eventos.
+La intersección representa la ocurrencia simultánea de dos eventos; es decir, que ambos eventos ocurran.
 
 Se representa mediante:
+
 $$
-\[ A`\cap `{=tex}B \]
+A \cap B
 $$
-Si dos eventos son independientes:
+
+Si dos eventos son independientes, la probabilidad de que ambos ocurran se calcula mediante:
+
 $$
-\[ P(A`\cap `{=tex}B)=P(A)`\cdot `{=tex}P(B) \]
+P(A \cap B) = P(A) \cdot P(B)
 $$
+
 ### Complemento
 
 El complemento de un evento representa que dicho evento no ocurre.
 
 Se representa mediante:
+
 $$
-\[ A\^c \]
+A^c
 $$
-Su probabilidad es:
+
+Su probabilidad se calcula mediante:
+
 $$
-\[ P(A\^c)=1-P(A) \]
+P(A^c) = 1 - P(A)
 $$
 
 ## Simulación de experimentos aleatorios en R
@@ -1374,7 +1382,7 @@ El resultado será una aproximación de la probabilidad teórica de obtener
 un número par:
 
 $$
-\[ P(A)=0.5 \]
+[ P(A)=0.5 ]
 $$
 ------------------------------------------------------------------------
 
