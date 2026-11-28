@@ -1483,8 +1483,9 @@ condiciones:
 
 La distribución binomial se representa mediante:
 $$
-\[ X`\sim `{=tex}Bin(n,p) \]
+X \sim \operatorname{Bin}(n,p)
 $$
+
 Donde:
 $$
 -   (n): número de experimentos.
