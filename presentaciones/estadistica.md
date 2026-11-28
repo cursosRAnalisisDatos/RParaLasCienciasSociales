@@ -1576,22 +1576,29 @@ Entre sus características principales se encuentran:
 
 La distribución normal se representa mediante:
 
-\[ X`\sim `{=tex}N(`\mu`{=tex},`\sigma`{=tex}\^2) \]
+$$
+X \sim N(\mu,\sigma^2)
+$$
 
 Donde:
 
--   (`\mu`{=tex}): media de la distribución.
--   (`\sigma`{=tex}): desviación estándar.
--   (`\sigma`{=tex}\^2): varianza.
+- $\mu$: media de la distribución.
+- $\sigma$: desviación estándar.
+- $\sigma^2$: varianza.
 
-### Ejemplo
+
+  ### Ejemplo
 
 Supongamos que las calificaciones de un examen siguen aproximadamente
 una distribución normal con:
 
-\[ `\mu=80`{=tex} \]
+$$
+\mu = 80
+$$
 
-\[ `\sigma=10`{=tex} \]
+$$
+\sigma = 10
+$$
 
 Esto significa que la calificación promedio es 80 y que la desviación
 estándar es de 10 puntos.
