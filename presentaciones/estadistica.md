@@ -913,7 +913,7 @@ Donde:
 
 Cuando trabajamos con una muestra, se utiliza:
 $$
-\[ s\^2 = `\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}`{=tex} \]
+s^2 = \frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}
 $$
 La división entre (n-1) corresponde a la corrección de Bessel y permite
 obtener un estimador insesgado de la varianza poblacional bajo los
