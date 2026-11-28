@@ -626,17 +626,16 @@ entre el número total de observaciones.
 Se representa mediante:
 
 $$
-\[ `\bar`{=tex}{x} = `\frac{\sum_{i=1}^{n}x_i}{n}`{=tex} \]
+\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n}
 $$
 
 Donde:
-$$
--   (`\bar`{=tex}{x}): media aritmética.
--   (x_i): cada uno de los valores.
--   (n): número de observaciones.
--   (`\sum`{=tex}): símbolo de sumatoria.
 
-$$
+- $\bar{x}$: media aritmética.
+- $x_i$: cada uno de los valores.
+- $n$: número de observaciones.
+- $\sum$: símbolo de sumatoria.
+  
 **Ejemplo:**
 
 Consideremos las edades de cinco estudiantes:
