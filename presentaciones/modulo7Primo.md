@@ -15,20 +15,6 @@ Al finalizar el módulo, el estudiante podrá:
 - Construir gráficas de barras, histogramas, diagramas de caja y diagramas de dispersión.
 - Incorporar títulos, etiquetas, colores, temas y ajustes de presentación; e interpretar los patrones observados.
 
-## Distribución del tiempo
-
-| Contenido | Tiempo |
-|---|---:|
-| Introducción a ggplot2 y preparación de los datos | 25 min |
-| Gráficas de barras | 35 min |
-| Histogramas | 35 min |
-| Diagramas de caja | 30 min |
-| Diagramas de dispersión | 30 min |
-| Actividad integradora y cierre | 25 min |
-| **Total** | **180 min** |
-
----
-
 # 7.1. Introducción a ggplot2
 
 `ggplot2` es un paquete de R que permite construir gráficas estadísticas a partir de capas. Una gráfica se construye indicando el conjunto de datos, las variables que se desean representar y el tipo de elemento gráfico que se utilizará.
