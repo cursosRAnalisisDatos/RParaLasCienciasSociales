@@ -5,9 +5,6 @@ Estos ejercicios utilizan el objeto `encuesta` creado durante el desarrollo del 
 ---
 
 ## Ejercicio 1. ¿Qué plataforma se reporta con mayor frecuencia?
-
-### Enunciado
-
 Con la base `encuesta`, construye una gráfica de barras que muestre cuántas personas reportaron cada plataforma como la que utilizan principalmente.
 
 Tu gráfica debe incluir:
