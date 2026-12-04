@@ -557,7 +557,7 @@ El intercepto es aproximadamente -1.30. Matemáticamente representa el valor est
 
 En este conjunto ficticio, la relación lineal es muy marcada. El coeficiente de determinación ($R^2$) es aproximadamente 0.967. Esto significa que, dentro de este modelo y para estos datos, alrededor del 96.7 % de la variación observada en el número de publicaciones queda asociada con la relación lineal con los minutos. No significa que el tiempo cause el 96.7 % de las publicaciones ni que el modelo sea válido para cualquier población.
 
-> **NOTAS PARA EL PROFESOR — explicación detallada de `lm`**
+> **Explicación detallada de `lm`**
 >
 > Primero conviene pedir al grupo que observe únicamente la nube de puntos, antes de mostrar la recta. La pregunta inicial puede ser: si avanzamos hacia la derecha (más minutos), ¿los puntos tienden a ubicarse más arriba (más publicaciones) o más abajo? Así identifican visualmente la dirección de la asociación.
 >
