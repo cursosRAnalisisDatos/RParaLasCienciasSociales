@@ -2,7 +2,7 @@
 
 **Duración: 3 horas**
 
-## Propósito
+## Objetivo
 
 Construir e interpretar gráficas estadísticas básicas con `ggplot2` para explorar datos de interés social y comunicar hallazgos.
 
