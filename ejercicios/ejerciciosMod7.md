@@ -99,9 +99,6 @@ ggplot(encuesta, aes(x = plataforma, fill = plataforma)) +
 ---
 
 ## Ejercicio 2. ¿Cómo se distribuyen las edades?
-
-### Enunciado
-
 Construye un histograma para la variable `edad`.
 
 Tu gráfica debe incluir:
@@ -166,7 +163,7 @@ ggplot(encuesta, aes(x = edad)) +
   theme_classic()
 ```
 
-**Explicación para el profesor:** `bins` indica en cuántos intervalos se divide el rango de los datos. Con pocos intervalos, la distribución se resume y se pierde detalle. Con más intervalos, las barras se hacen más estrechas y pueden apreciarse diferencias más pequeñas, aunque también puede resultar más difícil identificar el patrón general. No existe un número de intervalos que sea siempre correcto: conviene probar alternativas y elegir una representación que permita leer la distribución sin ocultar ni exagerar patrones.
+**Nota:** `bins` indica en cuántos intervalos se divide el rango de los datos. Con pocos intervalos, la distribución se resume y se pierde detalle. Con más intervalos, las barras se hacen más estrechas y pueden apreciarse diferencias más pequeñas, aunque también puede resultar más difícil identificar el patrón general. No existe un número de intervalos que sea siempre correcto: conviene probar alternativas y elegir una representación que permita leer la distribución sin ocultar ni exagerar patrones.
 
 También puede modificarse el ancho de cada intervalo mediante `binwidth`. Por ejemplo:
 
@@ -185,7 +182,7 @@ En este caso, cada intervalo tiene una amplitud de dos años.
 
 ---
 
-## Cierre breve
+## Conclusiones
 
 - ¿Qué tema facilita más la lectura?
 - ¿Qué combinación de colores permite distinguir mejor los elementos?
