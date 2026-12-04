@@ -118,7 +118,7 @@ La función `labs()` permite establecer el título y las etiquetas de los ejes. 
 
 ## Explorar opciones visuales en las gráficas de barras
 
-Una vez construida la gráfica básica, podemos modificar su apariencia. En `ggplot2`, estas opciones no cambian los datos ni sus frecuencias: cambian la manera de presentarlos.
+Una vez construida la gráfica básica, podemos modificar su apariencia.
 
 ### Cambiar colores
 
