@@ -94,7 +94,7 @@ ggplot(encuesta, aes(x = plataforma, fill = plataforma)) +
   theme(legend.position = "none")
 ```
 
-**Explicación para el profesor:** en los primeros ejemplos, `fill = "steelblue"` establece un color fijo para todas las barras. En el tercer ejemplo, `fill = plataforma` se encuentra dentro de `aes()`: el color representa una variable y, por ello, ggplot2 genera una leyenda. Como las categorías ya están escritas en el eje horizontal, se oculta la leyenda para no repetir información.
+**Nota:** `fill = "steelblue"` establece un color fijo para todas las barras. En el tercer ejemplo, `fill = plataforma` se encuentra dentro de `aes()`: el color representa una variable y, por ello, ggplot2 genera una leyenda. Como las categorías ya están escritas en el eje horizontal, se oculta la leyenda para no repetir información.
 
 ---
 
