@@ -412,7 +412,7 @@ ggplot(encuesta, aes(x = plataforma, y = minutos, fill = plataforma)) +
 
 Si se asigna `fill` a una variable, `ggplot2` genera una leyenda. Su posición se controla con `theme(legend.position = "bottom")`, `"top"`, `"left"` o `"right"`. Para este ejemplo, como el eje ya identifica los grupos, normalmente conviene ocultarla.
 
-> **NOTAS PARA EL PROFESOR — explicación detallada del diagrama de caja**
+> **Explicación detallada del diagrama de caja**
 >
 > Una manera didáctica de explicar la caja es ordenar mentalmente los datos de menor a mayor. Después, mostrar que la mediana divide el conjunto en dos partes; los cuartiles dividen la distribución en cuatro partes. La caja va del primer al tercer cuartil y, por tanto, contiene la mitad central de las observaciones. Los bigotes no son necesariamente el mínimo y el máximo: llegan hasta el dato más extremo que no rebasa 1.5 veces el rango intercuartílico desde los cuartiles.
 >
