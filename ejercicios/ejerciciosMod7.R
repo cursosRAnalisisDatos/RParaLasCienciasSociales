@@ -1,5 +1,5 @@
 
-# 7.6. Actividad integradora y ejercicios propuestos
+# Ejercicios módulo 7. Actividad integradora y ejercicios propuestos
 
 A partir de la base `encuesta`, realiza los siguientes ejercicios. En cada caso, construye la gráfica solicitada, agrega un título y etiquetas descriptivas, y escribe una interpretación breve.
 
