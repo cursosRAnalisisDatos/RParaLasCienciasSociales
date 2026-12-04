@@ -51,10 +51,7 @@ Una interpretación adecuada sería:
 
 > En esta muestra ficticia, Instagram es la plataforma principal más reportada, seguida de TikTok y YouTube. Instagram supera a YouTube por tres personas. Estos resultados describen únicamente los 20 registros de la base y no permiten afirmar que Instagram sea la plataforma más utilizada por toda la población juvenil.
 
-### Probemos otras opciones visuales
-
-Las siguientes instrucciones producen variaciones de la misma gráfica. No modifican las frecuencias; cambian la presentación.
-
+### Probando otras opciones visuales
 **1. Cambiar el tema**
 
 ```r
