@@ -1,218 +1,199 @@
-### Prerrequisitos: Tener cargado el dataframe: datosInegiConMunicipiosOrdenado
-#
 
-# -----------------------------------------------------------------------------------
-# Ejercicio1: Tomando el ejemplo de Histogramas por Grupo, que agrupa por el Nombre de la 
-# entidad ($NOM_ENT). Imítalo, y ahora agrupa por SEXO y vuelve a graficar
+# 7.6. Actividad integradora y ejercicios propuestos
 
-df <- data.frame(datosInegiConMunicipiosOrdenado, 
-                 group = datosInegiConMunicipiosOrdenado$SEXO)
-ggplot(df, aes(x = datosInegiConMunicipiosOrdenado$EDAD, 
-               fill = datosInegiConMunicipiosOrdenado$SEXO)) + 
-              geom_histogram()
+A partir de la base `encuesta`, realiza los siguientes ejercicios. En cada caso, construye la gráfica solicitada, agrega un título y etiquetas descriptivas, y escribe una interpretación breve.
 
-# Cuál fué el resultado? hizo la agrupación que deseabas? por qué no?
-# qué se tiene que cambiar?
+## Ejercicio 1. Frecuencias de categorías
 
-# Lo que espera son valores de tipo cadena
-class(datosInegiConMunicipiosOrdenado$NOM_ENT)
+Construye una gráfica de barras para la variable `plataforma`.
 
-# y la columna SEXO es de tipo numerico
-class(datosInegiConMunicipiosOrdenado$SEXO)
+- ¿Qué plataforma aparece con mayor frecuencia?
+- ¿Cuál aparece con menor frecuencia?
+- ¿Qué conclusión puedes comunicar a partir de la gráfica?
 
-# Qué podemos hacer? Vamos a explorar los valores que tiene la columna SEXO
-#1: 50
-#3: 48
-table(datosInegiConMunicipiosOrdenado$SEXO)
+## Ejercicio 2. Distribución de una variable numérica
 
-# Vamos a suponer que 1->"Hombre", 3->"Mujer"
-# No vamos a eliminar la columna SEXO, lo que haremos es construir una nueva columna
-# SEXO_CHAR que contenga: el valor "Hombre" por cada 1 y "Mujer" por cada 3.
-# Cómo se hace eso?
-# Recordando la sintáxis, if/else (del módulo 4)
-resultado <- ifelse(c(3,4,5,6,7) < num_real, "condición-TRUE", "condición-FALSE")
+Construye un histograma para la variable `edad`.
 
-# lo adaptamos a nuestras necesidades
-resultado <- ifelse(datosInegiConMunicipiosOrdenado$SEXO == 1, "Hombre", "Mujer")
+- Modifica el argumento `bins` y compara los resultados.
+- ¿En qué intervalos se concentran más observaciones?
+- ¿Qué información aporta el histograma?
 
-#corroboramos el resultado
-table(resultado)
+## Ejercicio 3. Comparación entre grupos
 
-# lo agregamos como columna nueva a nuestro dataframe, usando la función "mutate"
-# del módulo 5.
-datosInegiConMunicipiosOrdenado <- datosInegiConMunicipiosOrdenado  %>%
-  mutate(SEXO_CHAR = resultado)
+Utiliza un diagrama de caja para comparar el tiempo dedicado a redes sociales (`minutos`) según la plataforma.
 
-# verificamos con un colnames() o un summary() o un table()
-colnames(datosInegiConMunicipiosOrdenado)
-summary(datosInegiConMunicipiosOrdenado)
-table(datosInegiConMunicipiosOrdenado$SEXO_CHAR)
+- ¿En qué plataforma se observa una mediana mayor?
+- ¿En cuál se aprecia mayor dispersión del 50 % central?
+- ¿Qué precauciones deben considerarse al comparar grupos con pocas observaciones?
 
-# ahora sí procedemos a preparar los datos para graficar
-df <- data.frame(datosInegiConMunicipiosOrdenado, 
-                 group = datosInegiConMunicipiosOrdenado$SEXO_CHAR)
-ggplot(df, aes(x = datosInegiConMunicipiosOrdenado$EDAD, 
-               fill = datosInegiConMunicipiosOrdenado$SEXO_CHAR)) + 
-  geom_histogram()
+## Ejercicio 4. Relación entre variables
 
-############################################################################
-### Ejercicio 2.
-#Traducción del inglés-Tidyverse es una colección de paquetes de código abierto 
-#para el lenguaje de programación R presentado por Hadley Wickham y su equipo que
-#"comparten una filosofía de diseño, gramática y estructuras de datos subyacentes" 
-#de datos ordenados.
-#install.packages("tidyverse")
-library(tidyverse)
-#install.packages("ggplot2")
-library(ggplot2)
+Construye un diagrama de dispersión para explorar la relación entre `minutos` y `publicaciones`. Después agrega una línea de tendencia con `geom_smooth(method = "lm", se = FALSE)`.
 
-# Ejemplo perfecto donde se lee el archivo desde un servidor
-# Ver: 'http://verso.mat.uam.es/~joser.berrendero/datos/notas.txt'
-#Son datos separados por coma, por eso se usa otra función, read.table()
+- Describe el patrón que observas.
+- ¿La pendiente es positiva o negativa?
+- ¿La gráfica permite afirmar que pasar más tiempo en redes sociales provoca publicar más? Justifica tu respuesta.
 
-#Utilizamos el fichero notas que contiene las notas medias en 1000 colegios de 
-#una prueba de nivel que realizó la Comunidad de Madrid en 2009 y 2010, junto 
-#con el tipo de colegio (concertado, privado o público). Lo primero, cargamos 
-#ggplot2 y leemos los datos:
-  
-notas <- read.table('http://verso.mat.uam.es/~joser.berrendero/datos/notas.txt',
-                    sep = ' ',
-                    dec = ',',
-                    header=TRUE)
-head(notas)
+## Ejercicio 5. Actividad integradora
 
-#i) Crear un gráfico y añadir capas
-#Para crear un gráfico se usa el comando ggplot:
-ggplot(data = notas)
+Elige una pregunta que pueda responderse con las variables de la base de datos. Algunas posibilidades son:
 
-#De momento solo hemos asignado al gráfico el conjunto de datos que queremos 
-#visualizar. No se representa gráficamente nada hasta que no se añaden más capas. 
-#Importante: los datos a representar siempre tienen que formar parte de un data 
-#frame.
+- ¿Cuál es la preocupación más frecuente entre las personas encuestadas?
+- ¿Cómo se distribuye el tiempo dedicado a la plataforma principal?
+- ¿Existen diferencias en el tiempo reportado según la plataforma?
+- ¿Se observa alguna relación entre el tiempo en redes y el número de publicaciones?
 
-#Las capas sirven para proporcionar información sobre cómo queremos visualizar 
-#los datos. Esto se lleva a cabo a través de un geom. Este es un ejemplo sencillo 
-#usando geom_point que es el geomcorrespondiente un diagrama de dispersión (cada 
-#tipo de gráfico tiene el suyo). En primer lugar, mediante aes asignamos las 
-#coordenadas x e y a los valores de las notas de 2009 y 2010 respectivamente.
+Presenta:
 
-ggplot(data = notas) +
-  geom_point(aes(x = nota09, y = nota10))
+1. La pregunta de análisis.
+2. La gráfica que consideres más adecuada.
+3. Un título y etiquetas descriptivas.
+4. Una interpretación breve de los resultados.
 
-#Si queremos añadir información sobre el tipo de colegio, lo podemos hacer 
-#especificando que el color con el que se representa el punto dependa de la 
-#variable "tipo":
-ggplot(data = notas) +
-  geom_point(aes(x = nota09, y = nota10, col = tipo))
+---
 
-#Vemos como el argumento aes (que corresponde a aesthetics) asigna variables a 
-#ciertos aspectos del gráfico. Estos aspectos se pueden fijar en lugar de hacerlos 
-#depender de una variable. En este caso el valor del argumento se asigna fuera de 
-#la lista de aesthetics. En el siguiente ejemplo se ha fijado el color de los 
-#puntos, su tamaño y el grado de transparencia (lo que es útil cuando hay muchos 
-#                                               puntos):
-ggplot(data = notas) +
-  geom_point(aes(x = nota09, y = nota10),
-             col = 'darkblue',    # color de los puntos
-             size = 3,            # tamaño de los puntos
-             alpha = 1/5)   
+# 7.7. Soluciones y notas de interpretación para el profesor
 
-#En general, cada geom admitirá un conjunto determinado de aesthetics. En el caso 
-#particular de geom_point, mediante aes podemos hacer depender de una variable 
-#otros aspectos como la forma o el tamaño de los puntos:
-ggplot(data = notas) +
-  geom_point(aes(x = nota09, y = nota10, shape= tipo))   # una forma para cada 
-                                                        # tipo de colegio
+Las siguientes soluciones son una guía de referencia. En el ejercicio integrador pueden existir distintas respuestas correctas, siempre que la gráfica elegida corresponda a la pregunta y la interpretación sea consistente con los datos.
 
-#Transformaciones estadísticas
-#Algunos geoms requieren llevar a cabo alguna transformación estadística 
-#(técnicamente, un stat) que toma un conjunto de datos y crea otro nuevo. De 
-#esta forma combinando geom y stat se pueden obtener una gran variedad de 
-#visualizaciones. A veces se puede asignar una transformación estadística a un 
-#geom mediante el argumento method. Por ejemplo, geom_smooth usa distintos 
-#métodos para estimar la media condicionada (curva de regresión) de una variable 
-#por otra, incluyendo el método de mínimos cuadrados, que es el más conocido:
+## Solución del ejercicio 1. Frecuencias de plataformas
 
-ggplot(data = notas) +
-  geom_point(aes(x = nota09, y = nota10),
-             col = 'darkblue',
-             size = 3,
-             alpha = 1/5) + 
-  geom_smooth(aes(x = nota09, y = nota10), method = 'lm')    # 
+```r
+ggplot(encuesta, aes(x = plataforma)) +
+  geom_bar(fill = "steelblue") +
+  labs(
+    title = "Frecuencia de la plataforma principal",
+    x = "Plataforma",
+    y = "Número de personas"
+  ) +
+  theme_minimal()
+```
 
-# La opción por defecto no es la recta de mínimos cuadrados, sino un método de 
-# suavizado no paramétrico:
-ggplot(data = notas) +
-  geom_point(aes(x = nota09, y = nota10),
-             col = 'darkblue',
-             size = 3,
-             alpha = 1/5) + 
-  geom_smooth(aes(x = nota09, y = nota10))    # Opción por defecto
+**Resultado esperado:** Instagram aparece 8 veces, TikTok 7 veces y YouTube 5 veces. Instagram es la categoría más frecuente y YouTube la menos frecuente.
 
-#Diagramas de barras
-#Se usa geom_bar. La operación estadística por defecto (el statque se usa 
-#                                                       implícitamente) es 
-#calcular las frecuencias de cada uno de los valores de la variable que se asigna 
-#a x. En comparación con los ejemplos anteriores, basta especificar la coordenada 
-#x en lugar de la xy la y, ya que la variable asignada a y por defecto son las 
-#frecuencias.
-#Veamos dos ejemplos, el primero con todas las opciones por defecto y el segundo
-#con el aspecto modificado.
-ggplot(data = notas) +
-  geom_bar(aes(x = tipo))
+**Interpretación sugerida:** En esta muestra ficticia, Instagram es la plataforma principal más reportada, seguida de TikTok y YouTube. La diferencia entre Instagram y TikTok es de una persona. No debe afirmarse que Instagram es la plataforma más utilizada por toda la población juvenil, porque la base es pequeña y ficticia.
 
-# Algunos parámetros modificados
-ggplot(data = notas) +
-  geom_bar(aes(x = tipo),
-           width=0.3,
-           fill='tomato2') +
-  theme_classic()
+## Solución del ejercicio 2. Histograma de edades
 
-#Si disponemos ya del vector de frecuencias, hay que cambiar varios detalles del 
-#código anterior. Supongamos que hay tres grupos A, B y C con frecuencias 20, 20 
-#y 60 respectivamente. En este caso hay que asignar la variable del eje x
-#y también la del eje y. Además, hay que cambiar el stat por defecto (recordamos 
-#que este es contar el número de observaciones de cada valor). El nuevo states 
-#identity que consiste en dejar la variable asignada a y (es decir, las 
-#frecuencias) tal y como está sin modificar nada.
-datos_frecuencias <- data.frame(grupo = c('A','B','C'), frecuencias = c(20, 20, 60))
-ggplot(data = datos_frecuencias) + 
-  geom_bar(aes(x = grupo, y = frecuencias),
-           stat = 'identity',
-           width = 0.3,
-           fill='tomato2')  +
-  theme_classic()# el argumento stat modifica la opción por defecto
+```r
+ggplot(encuesta, aes(x = edad)) +
+  geom_histogram(bins = 5, fill = "steelblue", color = "white") +
+  labs(
+    title = "Distribución de las edades",
+    x = "Edad (años)",
+    y = "Frecuencia"
+  ) +
+  theme_minimal()
+```
 
-#Histogramas
-#Para representar un histograma se usa geom_histogram. Con las opciones por defecto resulta:
-  ggplot(data = notas) +
-  geom_histogram(aes(x = nota09))
+**Resultado esperado:** Las edades van de 19 a 28 años. La mayor parte de las observaciones se concentra en los primeros años de la veintena; la distribución debe describirse a partir de los intervalos que genere el número de `bins` seleccionado.
 
-  #Con el siguiente código cambiamos el número de rectángulos del histograma, los 
-  #colores y otros aspectos del gráfico:
-  ggplot(notas) +
-    geom_histogram(aes(x = nota09,
-                       y=..density..),  # para que el área sea 1
-                   bins=10,
-                   fill='lightblue',
-                   col='black') +
-    labs(x = 'Notas de 2009', y = 'Frecuencias', title = 'Histograma') +
-    facet_wrap( ~ tipo, nrow = 3) +
-    theme_minimal() +  
-    theme(panel.grid = element_blank())  # elimina grid de fondo
+**Explicación:** `bins = 5` divide el rango de edades en cinco intervalos. Si se aumenta el número de intervalos, las barras se vuelven más estrechas y se muestra mayor detalle; si se reduce, se agrupan más edades y la distribución se ve más resumida. La apariencia y los conteos por barra pueden cambiar al modificar `bins`, por lo que conviene comparar y no interpretar cada barra como una categoría independiente.
 
-#Diagramas de cajas
-#Para representar diagramas de cajas se usa geom_boxplot.
-  ggplot(notas) +
-    geom_boxplot(aes(x = tipo, y = nota09 ))
+Una comprobación sencilla de los valores es:
 
-#Para cambiar los ejes se usa coord_flip. Es posible añadir los puntos con 
-#geom_jitter: 
-  ggplot(notas) +
-    geom_boxplot(aes(x = tipo, y = nota09)) + 
-    coord_flip() +
-    geom_jitter(aes(x = tipo, y = nota09), 
-                size = 2,
-                alpha = 0.1,
-                width = 0.1)
-  
+```r
+range(encuesta$edad)
+table(encuesta$edad)
+```
+
+Las frecuencias por edad son: 19 (2), 20 (2), 21 (3), 22 (3), 23 (2), 24 (2), 25 (2), 26 (2), 27 (1) y 28 (1).
+
+## Solución del ejercicio 3. Diagrama de caja por plataforma
+
+```r
+ggplot(encuesta, aes(x = plataforma, y = minutos)) +
+  geom_boxplot() +
+  labs(
+    title = "Tiempo diario según plataforma principal",
+    x = "Plataforma",
+    y = "Minutos al día"
+  ) +
+  theme_minimal()
+```
+
+**Resultado esperado e interpretación:**
+
+- TikTok presenta la mediana más alta: 190 minutos al día.
+- Instagram tiene una mediana de 115 minutos.
+- YouTube presenta la mediana más baja: 70 minutos.
+- Instagram tiene el RIC más amplio (33.75 minutos), ligeramente mayor que el de TikTok (30). YouTube tiene el RIC menor (15 minutos).
+
+**Explicación detallada:** La mediana permite comparar el valor central de cada grupo sin que unos pocos valores extremos tengan tanta influencia como podrían tener sobre el promedio. El RIC compara la amplitud del 50 % central. En estos datos, el tiempo central de Instagram está algo más disperso; los tiempos centrales de YouTube están más agrupados. No debe decirse que Instagram tiene necesariamente la mayor variabilidad en todos los sentidos: aquí la comparación se refiere específicamente al RIC.
+
+Los tamaños de grupo son pequeños: Instagram tiene 8 casos, TikTok 7 y YouTube 5. Por ello, los resultados son descriptivos y sensibles a cada observación. No se debe generalizar a toda la población.
+
+## Solución del ejercicio 4. Dispersión y modelo lineal
+
+```r
+ggplot(encuesta, aes(x = minutos, y = publicaciones)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Tiempo diario y publicaciones",
+    x = "Minutos al día",
+    y = "Publicaciones al día"
+  ) +
+  theme_minimal()
+
+modelo <- lm(publicaciones ~ minutos, data = encuesta)
+summary(modelo)
+```
+
+**Resultado esperado:** Se observa una asociación lineal positiva: los casos con más minutos tienden también a presentar un mayor número de publicaciones. La pendiente estimada es aproximadamente 0.0481 publicaciones por cada minuto adicional, o alrededor de 4.8 publicaciones por cada 100 minutos adicionales. El $R^2$ es aproximadamente 0.967 para estos datos ficticios.
+
+**Interpretación sugerida:** La recta resume una tendencia positiva entre el tiempo diario dedicado a la plataforma principal y el número de publicaciones. Sin embargo, no se puede concluir que aumentar el tiempo provoque un aumento en las publicaciones. El análisis es observacional y no controla otras variables; además, los datos fueron construidos con fines didácticos.
+
+## Solución del ejercicio 5. Actividad integradora
+
+No existe una única solución. Se presentan ejemplos de correspondencia entre pregunta, gráfica e interpretación:
+
+| Pregunta | Gráfica adecuada | Aspecto que debe mencionarse |
+|---|---|---|
+| ¿Cuál es la preocupación más frecuente? | Barras | Comparar frecuencias de las categorías. |
+| ¿Cómo se distribuye la edad o el tiempo? | Histograma | Describir concentración, dispersión y forma de la distribución. |
+| ¿Difiere el tiempo según plataforma? | Caja y bigotes | Comparar medianas y RIC, considerando el tamaño de cada grupo. |
+| ¿Se relacionan minutos y publicaciones? | Dispersión | Describir dirección y fuerza visual de la asociación, sin afirmar causalidad. |
+
+**Criterio para valorar la respuesta:** la pregunta debe poder responderse con las variables disponibles; la gráfica debe corresponder al tipo de variables; los ejes deben estar identificados con nombre y unidades cuando corresponda; y la interpretación debe describir lo que efectivamente muestran los datos, sin generalizaciones ni afirmaciones causales injustificadas.
+
+---
+
+## Criterios para elegir una gráfica
+
+| Tipo de variable o pregunta | Gráfica sugerida |
+|---|---|
+| Frecuencias de categorías | Barras |
+| Distribución de una variable numérica | Histograma |
+| Comparación de una variable numérica entre grupos | Caja y bigotes |
+| Relación entre dos variables numéricas | Dispersión |
+
+## Funciones utilizadas
+
+| Función | Uso |
+|---|---|
+| `ggplot()` | Inicia la construcción de una gráfica. |
+| `aes()` | Asocia variables con elementos visuales. |
+| `geom_bar()` | Construye gráficas de barras a partir de frecuencias. |
+| `geom_histogram()` | Construye histogramas. |
+| `geom_boxplot()` | Construye diagramas de caja y bigotes. |
+| `geom_point()` | Construye diagramas de dispersión. |
+| `geom_smooth()` | Agrega una curva o línea de tendencia. |
+| `lm()` | Ajusta un modelo lineal. |
+| `labs()` | Agrega título y etiquetas. |
+| `theme_minimal()` | Aplica un tema visual sencillo. |
+| `theme_classic()`, `theme_bw()`, `theme_light()` | Cambian el estilo general de la gráfica. |
+| `scale_fill_brewer()` / `scale_color_brewer()` | Aplican paletas de colores a variables representadas con relleno o color. |
+| `scale_fill_manual()` / `scale_color_manual()` | Permiten elegir colores específicos para las categorías. |
+| `coord_flip()` | Intercambia la orientación de los ejes. |
+| `theme(legend.position = ...)` | Cambia la posición o visibilidad de la leyenda. |
+
+## Conclusión
+
+Las gráficas permiten explorar los datos, identificar patrones y comunicar resultados de manera visual. La elección de una representación depende del tipo de variables y de la pregunta que se desea responder. Más allá de construir una gráfica, es importante interpretar lo que muestra y considerar las limitaciones de los datos.
+
+
+
+
+
