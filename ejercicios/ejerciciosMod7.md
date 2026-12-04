@@ -1,6 +1,6 @@
 # Ejercicios en clase: introducción a `ggplot2`
 
-Estos ejercicios utilizan el objeto `encuesta` creado durante el desarrollo del módulo. Cada ejercicio aparece seguido de su solución y de una explicación para interpretar el resultado.
+Estos ejercicios utilizan el objeto `encuesta` creado durante el desarrollo del módulo. 
 
 ---
 
