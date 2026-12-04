@@ -570,3 +570,16 @@ En este conjunto ficticio, la relación lineal es muy marcada. El coeficiente de
 > El $R^2$ describe qué proporción de la variabilidad de la variable respuesta queda explicada estadísticamente por el modelo lineal en estos datos. No mide causalidad, no indica que las predicciones sean correctas en todos los casos y no demuestra que la relación se mantenga en otra población. En una introducción basta con presentar su interpretación general, sin convertirlo en el centro de la clase.
 >
 > **Precaución fundamental:** una asociación no demuestra causalidad. No podemos concluir que pasar más tiempo en una plataforma provoque publicar más. Podrían intervenir otras variables (por ejemplo, edad, hábitos, tipo de uso o actividad de cada persona), y estos datos son ficticios. La recta describe una asociación construida en este conjunto de datos; no demuestra un mecanismo causal.
+
+### Colores predefinidos en R
+
+scale_fill_manual(values = c("#8795E8", "#FF6AD5"))
+
+Existen diferentes formas de especificar un color en R:
+
+    Usando números del 1 al 8, e.g. col = 1
+    Especificando el nombre del color, e.g. col = "blue"
+    El valor HEX del color, e.g. col = "#0000FF"
+    El valor RGB, haciendo uso de la función rgb, e.g. col = rgb(0, 0, 1). Esta última función también te permitirá cambiar la transparencia del color en caso de ser necesario, con el argumento alpha, que toma valores desde 0 (completamente transparente) hasta 1.
+
+https://r-charts.com/es/colores/
