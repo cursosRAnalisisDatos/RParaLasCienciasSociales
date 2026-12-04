@@ -1,10 +1,12 @@
 # Ejercicios en clase: introducción a `ggplot2`
 
-Estos ejercicios utilizan el objeto `encuesta` creado durante el desarrollo del módulo. 
+Estos ejercicios utilizan el objeto `encuesta` creado durante el desarrollo del módulo. Cada ejercicio aparece seguido de su solución y de una explicación para interpretar el resultado.
 
 ---
 
 ## Ejercicio 1. ¿Qué plataforma se reporta con mayor frecuencia?
+
+### Enunciado
 
 Con la base `encuesta`, construye una gráfica de barras que muestre cuántas personas reportaron cada plataforma como la que utilizan principalmente.
 
@@ -190,8 +192,6 @@ En este caso, cada intervalo tiene una amplitud de dos años.
 ---
 
 ## Cierre breve
-
-Antes de pasar a las siguientes gráficas, pide al grupo que compare sus versiones:
 
 - ¿Qué tema facilita más la lectura?
 - ¿Qué combinación de colores permite distinguir mejor los elementos?
