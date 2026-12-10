@@ -1,4 +1,4 @@
-# Módulo 8. RMarkdown: documentación y comunicación de análisis de datos
+# Módulo 8. Creación de documentos reproducibles con RMarkdown
 
 
 ## Objetivo general
