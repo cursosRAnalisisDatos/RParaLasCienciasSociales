@@ -17,15 +17,6 @@ Sin embargo, los resultados de un análisis no deberían depender únicamente de
 
 La programación reproducible busca que un análisis pueda ejecutarse nuevamente y producir los resultados correspondientes a partir de los datos y las instrucciones utilizadas.
 
-Por ejemplo, en el módulo anterior trabajamos con una encuesta ficticia sobre las preocupaciones de los jóvenes y su uso de redes sociales.
-
-Durante ese ejercicio construimos diferentes gráficas para responder preguntas como:
-
-- ¿Cuáles son las principales preocupaciones de las personas encuestadas?
-- ¿Qué plataformas utilizan con mayor frecuencia?
-- ¿Cuánto tiempo dedican a las redes sociales?
-- ¿Existe alguna relación entre el tiempo que pasan en redes sociales y el número de publicaciones?
-
 Hasta ahora hemos trabajado principalmente con instrucciones de R y visualizaciones. En este módulo aprenderemos a integrar todo ese trabajo en un documento que explique qué hicimos, cómo lo hicimos y qué resultados obtuvimos.
 
 ## ¿Qué es RMarkdown?
