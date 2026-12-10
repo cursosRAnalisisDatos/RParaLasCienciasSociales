@@ -1,21 +1,9 @@
 # Módulo 8. RMarkdown: documentación y comunicación de análisis de datos
 
-**Duración:** 3 horas.
 
 ## Objetivo general
 
 Aprender a utilizar RMarkdown para elaborar documentos reproducibles que integren texto, código, resultados, tablas y gráficas, permitiendo documentar y comunicar análisis realizados en R.
-
-## Aprendizajes esperados
-
-Al finalizar el módulo, el estudiante podrá:
-
-1. Reconocer la importancia de la programación reproducible.
-2. Crear y estructurar documentos RMarkdown.
-3. Integrar texto y código de R en un mismo documento.
-4. Controlar la ejecución y visualización de los bloques de código.
-5. Incorporar tablas, resultados y gráficas.
-6. Generar documentos HTML con los resultados de un análisis.
 
 ---
 
