@@ -36,8 +36,8 @@ El curso está pensado para profesionistas y alumnos de los últimos semestres d
 5. [Manejo de datos](presentaciones/modulo5.md)
 6. [Introducción a la estadística y probabilidad](presentaciones/estadistica.md)
 7. [Graficando datos estadísticos con R (ggplot2)](presentaciones/modulo7Primo.md)
-8. [Análisis de una base de datos real (INEGI, BM, ONU, etc)](presentaciones/modulo8.md)
-9. [Creación de documentos reproducibles con Rmarkdown](presentaciones/modulo9.md)
+8. [Creación de documentos reproducibles con Rmarkdown](presentaciones/rmarkdown.md)
+9. [Análisis de una base de datos real (INEGI, BM, ONU, etc)](presentaciones/modulo8.md)
 
 [Bibliografía](presentaciones/bibliografia.md)
 
