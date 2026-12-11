@@ -1,4 +1,4 @@
-# PARTE II. EJERCICIOS RESUELTOS
+# Rmarkdown. Ejercicios
 
 Cada ejercicio incluye su solución inmediatamente después. Los ejemplos están organizados para que puedan copiarse directamente al archivo `.Rmd` y ejecutarse mediante Knit.
 
