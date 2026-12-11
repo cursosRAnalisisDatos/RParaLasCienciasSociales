@@ -8,13 +8,11 @@ Integrar texto, código, resultados estadísticos, tablas y gráficas en un docu
 
 Utiliza la base de datos `encuesta` para elaborar un reporte mediante R Markdown. El documento deberá integrar texto explicativo, código de R, resultados estadísticos, tablas y gráficas.
 
-Sigue las instrucciones y utiliza las soluciones proporcionadas para construir el documento.
+Sigue los pasos para construir el documento.
 
 ---
 
 ## 1. Crear y configurar el documento
-
-### Instrucción 1.1
 
 Abre RStudio y crea un nuevo documento R Markdown.
 
@@ -33,7 +31,7 @@ Guarda el documento con el nombre:
 
 `analisis_encuesta.Rmd`
 
-### Solución 1.1
+### Configuración del documento
 
 Al inicio del documento, reemplaza el contenido YAML por el siguiente bloque:
 
@@ -48,13 +46,7 @@ output: html_document
 
 La expresión `r Sys.Date()` permite mostrar automáticamente la fecha en que se genera el documento.
 
-### Instrucción 1.2
-
-Configura el documento para que los resultados de los chunks se muestren sin mensajes ni advertencias innecesarias. Además, carga el paquete `ggplot2`, que utilizarás para generar las gráficas.
-
-### Solución 1.2
-
-Inmediatamente después del encabezado YAML, agrega el siguiente chunk:
+Inmediatamente después del encabezado YAML, agrega el siguiente chunk para configurar las opciones de ejecución y cargar el paquete `ggplot2`:
 
 ````markdown
 ```{r setup, include=FALSE}
@@ -72,29 +64,19 @@ library(ggplot2)
 
 ## 2. Introducción
 
-### Instrucción 2.1
-
 Agrega un título de nivel 1 utilizando `#` y el siguiente texto:
 
 ````markdown
 # Análisis de las preocupaciones juveniles y el uso de redes sociales
 ````
 
-### Instrucción 2.2
-
-Agrega un subtítulo de nivel 2 utilizando `##` y el texto `Introducción`.
-
-### Solución 2.2
+Agrega un subtítulo de nivel 2 utilizando `##` y el texto `Introducción`:
 
 ````markdown
 ## Introducción
 ````
 
-### Instrucción 2.3
-
-Debajo del subtítulo, incorpora el siguiente texto introductorio:
-
-### Solución 2.3
+Debajo del subtítulo, incorpora el siguiente texto:
 
 ````markdown
 El uso de redes sociales forma parte de las actividades cotidianas de muchos jóvenes. Estas plataformas también permiten expresar opiniones y compartir preocupaciones relacionadas con distintos problemas sociales.
@@ -106,39 +88,27 @@ El objetivo de este ejercicio es explorar las principales preocupaciones de un g
 
 ## 3. Descripción de los datos
 
-### Instrucción 3.1
-
-Agrega un subtítulo de nivel 2 con el nombre `Descripción de los datos`.
-
-### Solución 3.1
+Agrega un subtítulo de nivel 2 con el nombre `Descripción de los datos`:
 
 ````markdown
 ## Descripción de los datos
 ````
 
-### Instrucción 3.2
-
-Incorpora un párrafo que describa brevemente la información contenida en la base de datos.
-
-### Solución 3.2
+Incorpora el siguiente párrafo:
 
 ````markdown
 La base de datos contiene información ficticia de 20 personas jóvenes. Se consideran variables relacionadas con la edad, las preocupaciones sociales, la plataforma utilizada, el tiempo de uso y el número de publicaciones semanales.
 ````
 
-### Instrucción 3.3
-
 Crea un chunk de R para construir la base de datos `encuesta`.
 
-La base debe contener las siguientes variables:
+La base contiene las siguientes variables:
 
 - `edad`: edad de las personas encuestadas.
 - `preocupacion`: principal preocupación social.
 - `plataforma`: plataforma de redes sociales utilizada.
 - `minutos`: tiempo diario de uso de redes sociales, expresado en minutos.
 - `publicaciones`: número de publicaciones semanales.
-
-### Solución 3.3
 
 Agrega el siguiente chunk completo:
 
@@ -179,11 +149,7 @@ encuesta
 ```
 ````
 
-### Instrucción 3.4
-
-Muestra las primeras seis observaciones de la base de datos utilizando la función `head()`.
-
-### Solución 3.4
+Muestra las primeras seis observaciones de la base de datos utilizando la función `head()`:
 
 ````markdown
 ```{r}
@@ -191,11 +157,7 @@ head(encuesta)
 ```
 ````
 
-### Instrucción 3.5
-
-Obtén un resumen estadístico de las variables de la base de datos utilizando la función `summary()`.
-
-### Solución 3.5
+Obtén un resumen estadístico de las variables utilizando la función `summary()`:
 
 ````markdown
 ```{r}
@@ -207,23 +169,15 @@ summary(encuesta)
 
 ## 4. Análisis de las principales preocupaciones
 
-### Instrucción 4.1
-
-Agrega un subtítulo de nivel 2 con el nombre `Análisis de las preocupaciones`.
-
-### Solución 4.1
+Agrega un subtítulo de nivel 2 con el nombre `Análisis de las preocupaciones`:
 
 ````markdown
 ## Análisis de las preocupaciones
 ````
 
-### Instrucción 4.2
-
 Calcula la frecuencia de cada categoría de la variable `preocupacion` utilizando la función `table()`.
 
-Guarda el resultado en un objeto llamado `frecuencias` y muestra su contenido.
-
-### Solución 4.2
+Guarda el resultado en un objeto llamado `frecuencias` y muestra su contenido:
 
 ````markdown
 ```{r}
@@ -233,13 +187,9 @@ frecuencias
 ```
 ````
 
-### Instrucción 4.3
-
 Calcula el porcentaje que representa cada preocupación respecto al total de personas encuestadas.
 
-Utiliza `prop.table()` para obtener las proporciones y multiplica el resultado por 100.
-
-### Solución 4.3
+Utiliza `prop.table()` para obtener las proporciones y multiplica el resultado por 100:
 
 ````markdown
 ```{r}
@@ -249,15 +199,9 @@ porcentajes
 ```
 ````
 
-### Instrucción 4.4
-
 Construye una tabla que reúna las frecuencias y los porcentajes de cada preocupación.
 
-Para ello, crea un objeto llamado `tabla_preocupaciones` utilizando `data.frame()`.
-
-Finalmente, utiliza `knitr::kable()` para presentar la tabla en el documento.
-
-### Solución 4.4
+Para ello, crea un objeto llamado `tabla_preocupaciones` utilizando `data.frame()`. Finalmente, utiliza `knitr::kable()` para presentar la tabla en el documento:
 
 ````markdown
 ```{r}
@@ -274,20 +218,9 @@ knitr::kable(
 ```
 ````
 
-### Instrucción 4.5
-
 Elabora una gráfica de barras que permita comparar la frecuencia de las principales preocupaciones.
 
-Utiliza `ggplot()` y `geom_bar()`.
-
-La gráfica deberá incluir:
-
-- Un título descriptivo.
-- Una etiqueta para el eje horizontal.
-- Una etiqueta para el eje vertical.
-- Un tema visual minimalista.
-
-### Solución 4.5
+Utiliza `ggplot()` y `geom_bar()`. La gráfica deberá incluir un título descriptivo, etiquetas para ambos ejes y un tema visual minimalista:
 
 ````markdown
 ```{r}
@@ -302,11 +235,7 @@ ggplot(encuesta, aes(x = preocupacion)) +
 ```
 ````
 
-### Instrucción 4.6
-
-Agrega un párrafo que interprete los resultados de la tabla y la gráfica.
-
-### Solución 4.6
+Agrega un párrafo que interprete los resultados de la tabla y la gráfica:
 
 ````markdown
 La economía y la seguridad son las preocupaciones con mayor frecuencia, cada una representa el 30% de las respuestas. La educación y el medio ambiente representan el 20% cada una.
@@ -318,23 +247,15 @@ En este ejercicio, los resultados muestran que los temas económicos y de seguri
 
 ## 5. Análisis del uso de redes sociales
 
-### Instrucción 5.1
-
-Agrega un subtítulo de nivel 2 con el nombre `Análisis del uso de redes sociales`.
-
-### Solución 5.1
+Agrega un subtítulo de nivel 2 con el nombre `Análisis del uso de redes sociales`:
 
 ````markdown
 ## Análisis del uso de redes sociales
 ````
 
-### Instrucción 5.2
-
 Calcula el promedio de minutos diarios que las personas encuestadas utilizan las redes sociales.
 
-Utiliza la función `mean()` y guarda el resultado en un objeto llamado `promedio_minutos`.
-
-### Solución 5.2
+Utiliza la función `mean()` y guarda el resultado en un objeto llamado `promedio_minutos`:
 
 ````markdown
 ```{r}
@@ -344,15 +265,9 @@ promedio_minutos
 ```
 ````
 
-### Instrucción 5.3
-
 Elabora un histograma para visualizar la distribución del tiempo diario de uso de redes sociales.
 
-Utiliza `geom_histogram()` con 10 intervalos.
-
-Incluye un título y etiquetas para ambos ejes.
-
-### Solución 5.3
+Utiliza `geom_histogram()` con 10 intervalos. Incluye un título y etiquetas para ambos ejes:
 
 ````markdown
 ```{r}
@@ -371,13 +286,9 @@ ggplot(encuesta, aes(x = minutos)) +
 ```
 ````
 
-### Instrucción 5.4
-
 Redacta un párrafo que comunique el promedio obtenido.
 
-Utiliza código R en línea para insertar automáticamente el resultado de `promedio_minutos`, redondeado a un decimal.
-
-### Solución 5.4
+Utiliza código R en línea para insertar automáticamente el resultado de `promedio_minutos`, redondeado a un decimal:
 
 ````markdown
 El tiempo promedio de uso de redes sociales es de `r round(promedio_minutos, 1)` minutos diarios.
@@ -389,17 +300,11 @@ Esto equivale aproximadamente a tres horas y doce minutos de uso al día. Sin em
 
 ## 6. Exploración de la relación entre variables
 
-### Instrucción 6.1
-
-Agrega un subtítulo de nivel 2 con el nombre `Exploración de la relación entre variables`.
-
-### Solución 6.1
+Agrega un subtítulo de nivel 2 con el nombre `Exploración de la relación entre variables`:
 
 ````markdown
 ## Exploración de la relación entre variables
 ````
-
-### Instrucción 6.2
 
 Elabora una gráfica de dispersión para explorar la relación entre el tiempo diario de uso de redes sociales y el número de publicaciones semanales.
 
@@ -410,7 +315,7 @@ Utiliza:
 - `geom_point()` para representar las observaciones.
 - `geom_smooth()` para agregar una línea de tendencia mediante un modelo lineal.
 
-### Solución 6.2
+Agrega el siguiente chunk:
 
 ````markdown
 ```{r}
@@ -426,13 +331,9 @@ ggplot(encuesta, aes(x = minutos, y = publicaciones)) +
 ```
 ````
 
-### Instrucción 6.3
-
 Agrega un párrafo que describa el comportamiento observado en la gráfica.
 
-Recuerda que una asociación entre variables no necesariamente implica una relación de causalidad.
-
-### Solución 6.3
+Recuerda que una asociación entre variables no necesariamente implica una relación de causalidad:
 
 ````markdown
 La gráfica muestra una tendencia positiva entre el tiempo de uso de redes sociales y el número de publicaciones semanales.
@@ -446,23 +347,15 @@ Este resultado describe una asociación y no permite establecer una relación de
 
 ## 7. Conclusiones
 
-### Instrucción 7.1
-
-Agrega un subtítulo de nivel 2 con el nombre `Conclusiones`.
-
-### Solución 7.1
+Agrega un subtítulo de nivel 2 con el nombre `Conclusiones`:
 
 ````markdown
 ## Conclusiones
 ````
 
-### Instrucción 7.2
-
 Redacta un apartado de conclusiones que recupere los principales resultados del análisis.
 
-Incluye las preocupaciones más frecuentes, el promedio de uso de redes sociales y la relación observada entre las variables.
-
-### Solución 7.2
+Incluye las preocupaciones más frecuentes, el promedio de uso de redes sociales y la relación observada entre las variables:
 
 ````markdown
 El análisis permitió identificar las principales preocupaciones de las personas jóvenes incluidas en la encuesta ficticia.
@@ -480,13 +373,9 @@ Es importante recordar que los datos utilizados son ficticios y que las conclusi
 
 ## 8. Generar el reporte
 
-### Instrucción 8.1
-
 Una vez que hayas terminado de integrar todas las secciones, genera el reporte en formato HTML.
 
 En RStudio, haz clic en el botón **Knit**, ubicado en la parte superior del editor del documento R Markdown.
-
-### Solución 8.1
 
 Al ejecutar Knit, RStudio procesará el documento y generará un archivo llamado:
 
@@ -511,43 +400,7 @@ install.packages("ggplot2")
 
 ## 9. Entrega
 
-### Instrucción 9.1
-
-Guarda y entrega los siguientes archivos:
-
 1. `analisis_encuesta.Rmd`: documento fuente con las instrucciones, textos y código.
 2. `analisis_encuesta.html`: reporte generado mediante Knit.
 
-### Instrucción 9.2
 
-Antes de entregar, verifica que tu documento cumpla con los siguientes criterios:
-
-- El documento se genera sin errores.
-- Todos los chunks de R se ejecutan correctamente.
-- Los objetos se crean antes de utilizarlos.
-- La tabla de frecuencias muestra los resultados correctos.
-- Las gráficas aparecen correctamente.
-- Las interpretaciones corresponden a los resultados obtenidos.
-- El reporte incluye introducción y conclusiones.
-- Se entregan ambos archivos.
-
----
-
-## Resultados que debes obtener
-
-Para verificar que el análisis se realizó correctamente, considera los siguientes resultados:
-
-| Resultado | Valor esperado |
-|---|---:|
-| Número de observaciones | 20 |
-| Frecuencia de Economía | 6 |
-| Frecuencia de Seguridad | 6 |
-| Frecuencia de Educación | 4 |
-| Frecuencia de Medio ambiente | 4 |
-| Porcentaje de Economía | 30% |
-| Porcentaje de Seguridad | 30% |
-| Porcentaje de Educación | 20% |
-| Porcentaje de Medio ambiente | 20% |
-| Promedio de minutos diarios | 192 |
-
-**Importante:** estos valores corresponden a la base de datos proporcionada en este ejercicio. Si modificas los datos, los resultados también pueden cambiar.
