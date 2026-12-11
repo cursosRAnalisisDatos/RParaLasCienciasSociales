@@ -4,19 +4,6 @@
 
 Aprender a crear documentos reproducibles que integren texto, código de R, resultados, tablas y gráficas mediante RMarkdown, para comunicar los resultados de un análisis de datos.
 
-## Aprendizajes esperados
-
-Al finalizar el módulo, el estudiante será capaz de:
-
-- Reconocer la importancia de la programación reproducible.
-- Identificar la estructura de un documento RMarkdown.
-- Integrar texto, código de R y resultados en un mismo documento.
-- Controlar la presentación del código y sus resultados.
-- Incorporar tablas y gráficas en un documento.
-- Generar documentos en distintos formatos.
-
-# PARTE I. TEORÍA
-
 ## 8.1. Introducción a la programación reproducible
 
 ### ¿Qué es la programación reproducible?
