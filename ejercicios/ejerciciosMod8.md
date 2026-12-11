@@ -1,7 +1,5 @@
 
 
-# PARTE II. EJERCICIOS RESUELTOS
-
 Cada ejercicio incluye su solución inmediatamente después. El código está escrito con la sintaxis completa de los chunks de RMarkdown para que pueda copiarse directamente al archivo `.Rmd`.
 
 ## Ejercicio 1. Crear el primer documento RMarkdown
