@@ -285,8 +285,6 @@ En este último caso, las instrucciones se ejecutan y el objeto `resultado` qued
 
 Los objetos creados en un chunk pueden utilizarse en los siguientes fragmentos de código.
 
-Para comprenderlo, utilizaremos un ejemplo que no requiere ninguna base de datos.
-
 **Paso 1. Crear un vector**
 
 ````markdown
