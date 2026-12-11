@@ -1,153 +1,158 @@
 # Módulo 8. Creación de documentos reproducibles con RMarkdown
 
-
 ## Objetivo general
 
-Aprender a utilizar RMarkdown para elaborar documentos reproducibles que integren texto, código, resultados, tablas y gráficas, permitiendo documentar y comunicar análisis realizados en R.
+Aprender a crear documentos reproducibles que integren texto, código de R, resultados, tablas y gráficas mediante RMarkdown, para comunicar los resultados de un análisis de datos.
 
----
+## Aprendizajes esperados
 
-# 8.1. Introducción a la programación reproducible
+Al finalizar el módulo, el estudiante será capaz de:
 
-## ¿Qué es la programación reproducible?
+- Reconocer la importancia de la programación reproducible.
+- Identificar la estructura de un documento RMarkdown.
+- Integrar texto, código de R y resultados en un mismo documento.
+- Controlar la presentación del código y sus resultados.
+- Incorporar tablas y gráficas en un documento.
+- Generar documentos en distintos formatos.
 
-Cuando realizamos un análisis de datos, generalmente ejecutamos diferentes instrucciones para importar, transformar, explorar y visualizar información.
+# PARTE I. TEORÍA
 
-Sin embargo, los resultados de un análisis no deberían depender únicamente de las instrucciones que ejecutamos en nuestra consola. Es importante conservar tanto el código como las explicaciones y los resultados obtenidos.
+## 8.1. Introducción a la programación reproducible
 
-La programación reproducible busca que un análisis pueda ejecutarse nuevamente y producir los resultados correspondientes a partir de los datos y las instrucciones utilizadas.
+### ¿Qué es la programación reproducible?
 
-Hasta ahora hemos trabajado principalmente con instrucciones de R y visualizaciones. En este módulo aprenderemos a integrar todo ese trabajo en un documento que explique qué hicimos, cómo lo hicimos y qué resultados obtuvimos.
+La programación reproducible consiste en documentar un proceso de análisis de tal manera que otra persona pueda ejecutarlo y obtener los mismos resultados, siempre que disponga de los datos y las condiciones necesarias.
 
-## ¿Qué es RMarkdown?
+En el análisis de datos es común trabajar con diferentes archivos:
 
-RMarkdown es un formato que permite combinar diferentes elementos en un mismo documento:
+- Un archivo con los datos.
+- Un script con las instrucciones de análisis.
+- Un documento con los resultados.
+- Gráficas y tablas guardadas por separado.
+
+Este procedimiento puede dificultar la actualización del análisis. Por ejemplo, si cambia la base de datos, es necesario volver a ejecutar el código, actualizar las gráficas y modificar manualmente el documento.
+
+RMarkdown permite integrar estos elementos en un solo archivo.
+
+### ¿Qué es RMarkdown?
+
+RMarkdown es una herramienta que permite crear documentos que combinan:
 
 - Texto explicativo.
 - Código de R.
 - Resultados de la ejecución del código.
 - Tablas.
 - Gráficas.
-- Imágenes.
 
-El documento resultante puede convertirse en diferentes formatos, como HTML, PDF y Word.
+A partir de un archivo RMarkdown se pueden generar documentos en diferentes formatos, como HTML, PDF y Word.
 
-## Diferencias entre un script de R y un documento RMarkdown
+### Diferencia entre un script de R y un documento RMarkdown
 
-| Script de R (`.R`) | RMarkdown (`.Rmd`) |
-|---|---|
-| Contiene instrucciones de R. | Combina texto y código. |
-| Se ejecuta como un programa. | Se ejecuta para generar un documento. |
-| Los resultados se consultan en consola o paneles. | Los resultados pueden integrarse en el documento. |
-| Está orientado principalmente a escribir y ejecutar código. | Está orientado a documentar y comunicar análisis. |
+| Característica | Script de R (`.R`) | Documento RMarkdown (`.Rmd`) |
+|---|---|---|
+| Código de R | Sí | Sí |
+| Texto explicativo | Mediante comentarios | Como texto del documento |
+| Resultados | En consola o archivos externos | Integrados en el documento |
+| Gráficas | En dispositivos gráficos o archivos | Integradas en el documento |
+| Documento final | No directamente | HTML, PDF, Word, entre otros |
 
-**Idea principal:** un script permite ejecutar instrucciones; un documento RMarkdown permite explicar y presentar el proceso completo de un análisis.
+Un script está diseñado principalmente para ejecutar instrucciones. Un documento RMarkdown permite explicar el análisis y presentar sus resultados.
+
+### ¿Por qué utilizar RMarkdown?
+
+Algunas de sus ventajas son:
+
+1. **Reproducibilidad:** el código y los resultados permanecen integrados.
+2. **Actualización:** al modificar los datos, se puede volver a generar el documento.
+3. **Organización:** permite estructurar el análisis mediante secciones.
+4. **Comunicación:** facilita explicar los procedimientos y presentar los resultados.
+5. **Transparencia:** permite que otras personas revisen cómo se obtuvieron los resultados.
 
 ---
 
-# 8.2. Estructura de un documento RMarkdown
+## 8.2. Estructura de un documento RMarkdown
 
-## 8.2.1. Creación de un archivo RMarkdown
+Un documento RMarkdown tiene la extensión `.Rmd` y se compone de tres elementos principales:
 
-Para trabajar con RMarkdown utilizaremos RStudio.
+1. Encabezado YAML.
+2. Texto escrito en Markdown.
+3. Fragmentos de código o chunks de R.
 
-Primero debemos instalar el paquete `rmarkdown`:
+### 8.2.1. Encabezado YAML
 
-```r
-install.packages("rmarkdown")
-```
+El encabezado YAML contiene información general del documento, como el título, el autor, la fecha y el formato de salida.
 
-También cargaremos la biblioteca:
-
-```r
-library(rmarkdown)
-```
-
-Para crear un documento nuevo:
-
-1. Abrir RStudio.
-2. Seleccionar `File`.
-3. Elegir `New File`.
-4. Seleccionar `R Markdown`.
-5. Escribir el título y el nombre del autor.
-6. Seleccionar HTML como formato de salida.
-7. Presionar `OK`.
-
-RStudio generará un documento de ejemplo con algunas instrucciones y bloques de código.
-
-Guardaremos nuestro archivo con el nombre:
-
-`analisis_encuesta.Rmd`
-
-### ¿Qué contiene un archivo `.Rmd`?
-
-Un documento RMarkdown combina tres elementos principales:
-
-1. Encabezado YAML: contiene información y configuración del documento.
-2. Texto Markdown: permite escribir y organizar el contenido.
-3. Bloques de código: permiten ejecutar instrucciones de R e incorporar sus resultados.
-
-## 8.2.2. Encabezado YAML
-
-Al inicio del documento encontraremos una sección delimitada por tres guiones (`---`).
-
-Esta sección se conoce como encabezado YAML y permite configurar las características generales del documento.
-
-Ejemplo:
+Se coloca al inicio del archivo y se delimita con tres guiones:
 
 ```yaml
 ---
-title: "Análisis de una encuesta sobre jóvenes y redes sociales"
+title: "Mi primer documento reproducible"
 author: "Nombre del estudiante"
-date: "Diciembre de 2026"
+date: "`r Sys.Date()`"
 output: html_document
 ---
 ```
 
-Explicación:
+Los elementos principales son:
 
 | Elemento | Descripción |
 |---|---|
-| `title` | Título del documento. |
-| `author` | Nombre del autor. |
-| `date` | Fecha de elaboración. |
-| `output` | Formato del documento que se generará. |
+| `title` | Título del documento |
+| `author` | Nombre del autor |
+| `date` | Fecha del documento |
+| `output` | Formato del documento final |
 
-En este ejemplo utilizamos `html_document`, que indica que el resultado será un documento HTML.
+El formato de salida puede modificarse según las necesidades del análisis.
 
-**Importante:** el encabezado YAML debe colocarse al principio del archivo y respetar su sintaxis. Los espacios y las comillas deben escribirse correctamente.
+Para generar HTML:
 
-## 8.2.3. Introducción al lenguaje Markdown
+```yaml
+output: html_document
+```
 
-Markdown es un lenguaje de marcado ligero que permite dar formato al texto utilizando caracteres especiales.
+Para generar PDF:
 
-No necesitamos utilizar botones de formato ni escribir código HTML para organizar nuestro documento.
+```yaml
+output: pdf_document
+```
 
-### Títulos y subtítulos
+Para generar Word:
 
-Se utiliza el símbolo `#` para definir encabezados.
+```yaml
+output: word_document
+```
+
+**Nota:** para generar documentos PDF se necesita tener instalado un sistema LaTeX. Para este módulo se recomienda comenzar con HTML.
+
+### 8.2.2. Escritura en Markdown
+
+Markdown es un lenguaje de marcado ligero que permite dar formato al texto utilizando símbolos sencillos.
+
+En RMarkdown se utiliza para escribir títulos, subtítulos, listas, tablas y otros elementos del documento.
+
+**Encabezados**
+
+Se utiliza el símbolo `#` para definir niveles de encabezado:
 
 ```markdown
 # Título principal
 
-## Segundo nivel
+## Sección
 
-### Tercer nivel
+### Subsección
 ```
 
-Cuantos más símbolos `#` utilizamos, menor es el nivel del encabezado.
-
-### Texto en negritas y cursivas
+**Negritas y cursivas**
 
 ```markdown
-**Este texto está en negritas.**
+Este texto está en **negritas**.
 
-*Este texto está en cursivas.*
+Este texto está en *cursivas*.
 ```
 
-### Listas
+**Listas**
 
-Lista sin numeración:
+Lista sin orden:
 
 ```markdown
 - Economía
@@ -159,63 +164,45 @@ Lista sin numeración:
 Lista numerada:
 
 ```markdown
-1. Preparación de los datos.
-2. Análisis exploratorio.
-3. Visualización.
-4. Interpretación.
+1. Importar los datos.
+2. Explorar la información.
+3. Analizar las variables.
+4. Presentar los resultados.
 ```
 
-### Enlaces
+**Enlaces**
 
 ```markdown
-[INEGI](https://www.inegi.org.mx/)
+[Consultar INEGI](https://www.inegi.org.mx/)
 ```
 
-### Tablas
-
-También podemos construir tablas utilizando barras verticales y guiones:
+**Tablas**
 
 ```markdown
 | Variable | Descripción |
 |---|---|
 | edad | Edad de la persona |
 | preocupacion | Principal preocupación |
-| plataforma | Plataforma utilizada |
-| minutos | Tiempo diario en redes |
-| publicaciones | Número de publicaciones |
+| plataforma | Red social utilizada |
 ```
 
-### Ejercicio 1. Construyendo la estructura del documento
-
-Crea un archivo RMarkdown con los siguientes elementos:
-
-- Título: Análisis de una encuesta sobre jóvenes y redes sociales.
-- Autor: tu nombre.
-- Fecha: fecha actual.
-- Un apartado de introducción.
-- Un apartado llamado Descripción de los datos.
-- Una lista con las variables de la encuesta.
-
-No es necesario incluir todavía código de R.
+Estos elementos permiten organizar la información y mejorar la presentación del documento.
 
 ---
 
-# 8.3. Integración de código de R
+## 8.3. Integración de código de R
 
-Una de las principales ventajas de RMarkdown es que podemos ejecutar instrucciones de R directamente dentro del documento.
+Una de las características más importantes de RMarkdown es la posibilidad de incorporar código de R dentro del documento.
 
-Para ello utilizamos bloques de código, conocidos como *code chunks*.
+### 8.3.1. ¿Qué es un chunk?
 
-## 8.3.1. ¿Qué es un chunk?
-
-Un chunk es un espacio delimitado en el que podemos escribir y ejecutar instrucciones de R.
+Un chunk es un fragmento de código que RMarkdown puede ejecutar durante la generación del documento.
 
 Su estructura es la siguiente:
 
 ````markdown
 ```{r}
-# Instrucciones de R
-
+# Código de R
 x <- 10
 y <- 20
 
@@ -223,146 +210,240 @@ x + y
 ```
 ````
 
-El bloque comienza con tres acentos graves y `{r}`, y termina con otros tres acentos graves.
+Los elementos principales son:
 
-Todo lo que se encuentre dentro del bloque será interpretado como código de R.
+- Los tres acentos graves iniciales indican el comienzo del chunk.
+- `{r}` indica que el contenido es código de R.
+- Las instrucciones se escriben dentro del chunk.
+- Los tres acentos graves finales indican que termina el chunk.
 
-**Ejemplo:**
+Al generar el documento, R ejecuta el código y coloca el resultado en el lugar correspondiente.
+
+**Primer ejemplo:**
 
 ````markdown
-La suma de dos números:
-
 ```{r}
 x <- 10
 y <- 20
 
-resultado <- x + y
-resultado
+x + y
 ```
 ````
 
-Al ejecutar el documento, aparecerá el texto y debajo el resultado de la operación.
+Al ejecutar este chunk, el resultado será:
 
-## 8.3.2. Opciones de configuración de los chunks
+```text
+[1] 30
+```
 
-Podemos modificar el comportamiento de los bloques de código mediante diferentes parámetros.
+### 8.3.2. Opciones de los chunks
 
-| Parámetro | Función |
+Es posible controlar cómo se muestra el código y sus resultados mediante diferentes opciones.
+
+| Opción | Función |
 |---|---|
-| `echo=TRUE` | Muestra el código y sus resultados. |
+| `echo=TRUE` | Muestra el código y los resultados. |
 | `echo=FALSE` | Oculta el código, pero muestra los resultados. |
-| `eval=FALSE` | No ejecuta el código, pero lo muestra. |
+| `eval=FALSE` | Muestra el código, pero no lo ejecuta. |
 | `include=FALSE` | Ejecuta el código, pero no muestra ni el código ni sus resultados. |
 | `message=FALSE` | Oculta los mensajes generados durante la ejecución. |
 | `warning=FALSE` | Oculta las advertencias. |
 
-### Ejemplo 1. Mostrar el código y el resultado
+**Ejemplo 1. Mostrar el código y el resultado**
 
 ````markdown
 ```{r}
-edad <- c(19, 21, 22, 20, 24)
+x <- 10
+y <- 20
 
-mean(edad)
+x + y
 ```
 ````
 
-En el documento aparecerá la instrucción y el resultado.
-
-### Ejemplo 2. Mostrar únicamente el resultado
+**Ejemplo 2. Mostrar el resultado sin mostrar el código**
 
 ````markdown
 ```{r, echo=FALSE}
-edad <- c(19, 21, 22, 20, 24)
+x <- 10
+y <- 20
 
-mean(edad)
+x + y
 ```
 ````
 
-En este caso, el lector verá el resultado, pero no las instrucciones utilizadas para calcularlo.
-
-### Ejemplo 3. Ejecutar instrucciones sin mostrar resultados
+**Ejemplo 3. Mostrar el código sin ejecutarlo**
 
 ````markdown
-```{r, include=FALSE}
-library(ggplot2)
+```{r, eval=FALSE}
+x <- 10
+y <- 20
 
-encuesta <- data.frame(
-  edad = c(19, 21, 22, 20, 24)
-)
+x + y
 ```
 ````
 
-Este tipo de bloque es útil para preparar el entorno de trabajo, cargar bibliotecas o definir objetos que utilizaremos posteriormente.
-
-### Ejercicio 2. Probando los chunks
-
-Crea tres bloques de código diferentes:
-
-1. Uno que muestre el código y el resultado.
-2. Uno que muestre únicamente el resultado.
-3. Uno que ejecute las instrucciones sin mostrar nada en el documento.
-
-Utiliza operaciones matemáticas sencillas para comprobar su funcionamiento.
-
-## 8.3.3. Preparación de los datos de la encuesta
-
-Ahora comenzaremos a trabajar con la base de datos del módulo 7.
-
-Recordemos que utilizamos una encuesta ficticia de 20 personas sobre preocupaciones juveniles y uso de redes sociales.
-
-Para que nuestro documento sea reproducible, necesitamos que los datos estén disponibles cuando se ejecute el archivo RMarkdown.
-
-Esto significa que no debemos depender únicamente de objetos que hayamos creado anteriormente en la consola de R.
-
-Para ello, podemos incluir la construcción de la base dentro de un chunk.
-
-Utilizaremos el mismo código que trabajamos en el módulo anterior:
+**Ejemplo 4. Ejecutar instrucciones sin mostrar código ni resultados**
 
 ````markdown
 ```{r, include=FALSE}
+x <- 10
+y <- 20
+resultado <- x + y
+```
+````
+
+En este último caso, las instrucciones se ejecutan y el objeto `resultado` queda disponible para los siguientes chunks, aunque no se muestra en el documento.
+
+### 8.3.3. Uso de objetos y funciones de R
+
+Los objetos creados en un chunk pueden utilizarse en los siguientes fragmentos de código.
+
+Para comprenderlo, utilizaremos un ejemplo que no requiere ninguna base de datos.
+
+**Paso 1. Crear un vector**
+
+````markdown
+```{r}
+calificaciones <- c(8, 9, 7, 10, 8, 9)
+
+calificaciones
+```
+````
+
+**Paso 2. Calcular el promedio**
+
+````markdown
+```{r}
+promedio <- mean(calificaciones)
+
+promedio
+```
+````
+
+**Paso 3. Utilizar el objeto creado**
+
+````markdown
+```{r}
+round(promedio, 2)
+```
+````
+
+También podemos realizar operaciones directamente con el objeto:
+
+````markdown
+```{r}
+promedio + 1
+```
+````
+
+Los ejemplos anteriores funcionan porque el objeto `calificaciones` se creó en el primer chunk y `promedio` se creó en el segundo.
+
+**Paso 4. Incorporar el resultado dentro del texto**
+
+RMarkdown permite insertar resultados de R directamente en un párrafo mediante código en línea.
+
+Por ejemplo, después de ejecutar los chunks anteriores, podemos escribir en el documento:
+
+```markdown
+El promedio de las calificaciones es de `r round(promedio, 2)`.
+```
+
+Al generar el documento, RMarkdown sustituye la expresión por el resultado calculado.
+
+**Importante:** los chunks se ejecutan en orden. Por ello, primero debemos crear los objetos y después utilizarlos.
+
+### 8.3.4. Código en línea
+
+Además de los chunks, RMarkdown permite insertar pequeñas instrucciones de R directamente en el texto.
+
+La sintaxis consiste en colocar el código entre acentos graves y anteponer la letra `r`.
+
+Por ejemplo, podemos escribir:
+
+```markdown
+La suma de 10 y 20 es `r 10 + 20`.
+```
+
+El resultado aparecerá integrado en el párrafo:
+
+La suma de 10 y 20 es 30.
+
+También podemos utilizar objetos creados previamente:
+
+```markdown
+El promedio obtenido fue de `r round(promedio, 2)`.
+```
+
+Esto permite que los resultados numéricos del texto se actualicen automáticamente cuando cambian los datos o los cálculos.
+
+---
+
+## 8.4. Integración de resultados, tablas y gráficas
+
+Un documento reproducible no solamente presenta código: también debe comunicar los resultados de manera clara.
+
+Para ello se pueden integrar estadísticas descriptivas, tablas y visualizaciones.
+
+En esta sección utilizaremos una base de práctica relacionada con las preocupaciones juveniles y el uso de redes sociales.
+
+### 8.4.1. Preparación de los datos
+
+Antes de comenzar el análisis, debemos disponer de una base de datos.
+
+En este ejemplo construiremos una base pequeña con información ficticia para practicar las funciones de RMarkdown.
+
+La base tendrá las siguientes variables:
+
+| Variable | Descripción | Tipo de dato |
+|---|---|---|
+| `edad` | Edad de la persona encuestada | Numérica |
+| `preocupacion` | Principal preocupación | Categórica |
+| `plataforma` | Plataforma que utiliza con mayor frecuencia | Categórica |
+| `minutos` | Tiempo diario de uso de redes sociales, en minutos | Numérica |
+| `publicaciones` | Número de publicaciones realizadas por semana | Numérica |
+
+**Paso 1. Crear la base de datos**
+
+El siguiente chunk contiene la definición completa de la base:
+
+````markdown
+```{r}
 encuesta <- data.frame(
-  edad = c(19, 21, 22, 20, 24, 23, 26, 21, 25, 22,
-           27, 20, 23, 19, 24, 26, 21, 25, 22, 28),
+  edad = c(18, 19, 20, 21, 22, 19, 23, 20, 18, 24,
+           21, 22, 19, 20, 23, 18, 21, 22, 20, 19),
 
   preocupacion = c(
-    "Economía", "Seguridad", "Medio ambiente", "Educación",
-    "Economía", "Seguridad", "Economía", "Medio ambiente",
-    "Seguridad", "Educación", "Economía", "Seguridad",
-    "Medio ambiente", "Educación", "Seguridad", "Economía",
-    "Educación", "Medio ambiente", "Seguridad", "Economía"
+    "Economía", "Seguridad", "Educación", "Economía",
+    "Medio ambiente", "Seguridad", "Economía", "Educación",
+    "Seguridad", "Medio ambiente", "Economía", "Seguridad",
+    "Educación", "Economía", "Medio ambiente", "Seguridad",
+    "Economía", "Seguridad", "Medio ambiente", "Educación"
   ),
 
   plataforma = c(
-    "Instagram", "TikTok", "TikTok", "Instagram", "YouTube",
-    "TikTok", "Instagram", "YouTube", "TikTok", "Instagram",
-    "YouTube", "TikTok", "Instagram", "YouTube", "Instagram",
-    "TikTok", "Instagram", "YouTube", "TikTok", "Instagram"
+    "Instagram", "TikTok", "Instagram", "TikTok",
+    "YouTube", "Instagram", "TikTok", "Instagram",
+    "TikTok", "YouTube", "Instagram", "TikTok",
+    "Instagram", "YouTube", "TikTok", "Instagram",
+    "TikTok", "Instagram", "YouTube", "TikTok"
   ),
 
   minutos = c(
-    120, 180, 150, 90, 60, 210, 130, 75, 200, 100,
-    80, 190, 140, 50, 160, 220, 110, 70, 170, 95
+    120, 180, 90, 240, 150, 200, 300, 100, 210, 160,
+    250, 180, 130, 270, 190, 220, 140, 310, 170, 230
   ),
 
   publicaciones = c(
-    4, 8, 6, 3, 2, 9, 5, 2, 7, 4,
-    3, 8, 5, 1, 6, 10, 4, 2, 7, 3
+    3, 5, 2, 6, 4, 5, 8, 2, 6, 3,
+    7, 4, 3, 8, 5, 6, 2, 9, 4, 7
   )
 )
+
+encuesta
 ```
 ````
 
-Utilizamos `include=FALSE` porque necesitamos crear el objeto `encuesta`, pero no es necesario mostrar todas las instrucciones de construcción de la base en el reporte final.
-
-### Exploración inicial
-
-Ahora podemos incluir una sección para describir los datos.
-
-Texto del documento:
-
-> La base de datos contiene información de 20 personas encuestadas. Se consideran variables relacionadas con la edad, las principales preocupaciones, las plataformas utilizadas y el tiempo dedicado a las redes sociales.
-
-Agregamos un chunk:
+**Paso 2. Comprobar que la base se creó correctamente**
 
 ````markdown
 ```{r}
@@ -370,9 +451,7 @@ head(encuesta)
 ```
 ````
 
-La función `head()` permite visualizar las primeras seis observaciones.
-
-También podemos utilizar:
+**Paso 3. Revisar la estructura de la base**
 
 ````markdown
 ```{r}
@@ -380,415 +459,487 @@ str(encuesta)
 ```
 ````
 
-La función `str()` permite conocer la estructura de la base de datos, el número de observaciones y el tipo de cada variable.
+A partir de este momento, los siguientes ejemplos utilizarán la base `encuesta` creada en el primer chunk de esta sección.
 
-Y:
+### 8.4.2. Estadísticas descriptivas
+
+Podemos utilizar funciones conocidas de R para describir las variables numéricas.
+
+**Calcular la edad promedio**
 
 ````markdown
 ```{r}
-summary(encuesta)
+promedio_edad <- mean(encuesta$edad, na.rm = TRUE)
+
+promedio_edad
 ```
 ````
 
-La función `summary()` genera un resumen descriptivo de las variables.
-
-**Ejercicio 3. Explorando la encuesta**
-
-Incorpora al documento las funciones `head()`, `str()` y `summary()`.
-
-Agrega un párrafo explicando qué información contiene la base de datos y qué tipos de variables se utilizarán en el análisis.
-
----
-
-# 8.4. Integración de resultados, tablas y gráficas
-
-Hasta ahora hemos aprendido a combinar texto y código. En esta sección incorporaremos resultados y visualizaciones para construir un reporte más completo.
-
-## 8.4.1. Incorporación de resultados
-
-RMarkdown permite mostrar directamente los resultados de las operaciones realizadas en R.
-
-Por ejemplo, podemos calcular el promedio de edad:
+**Calcular el promedio de tiempo de uso de redes sociales**
 
 ````markdown
 ```{r}
-mean(encuesta$edad)
+promedio_minutos <- mean(encuesta$minutos, na.rm = TRUE)
+
+promedio_minutos
 ```
 ````
 
-O calcular el tiempo promedio dedicado a las redes sociales:
+**Identificar el tiempo máximo de uso**
 
 ````markdown
 ```{r}
-mean(encuesta$minutos)
+max(encuesta$minutos, na.rm = TRUE)
 ```
 ````
 
-También podemos utilizar funciones para obtener resultados que posteriormente explicaremos en el documento.
-
-**Ejemplo de redacción:**
-
-> El tiempo promedio registrado en la muestra permite obtener una primera aproximación al uso de redes sociales entre las personas encuestadas.
-
-La idea es que el reporte no sea únicamente una colección de resultados numéricos. Cada resultado debe estar acompañado de una explicación.
-
-## 8.4.2. Incorporación de tablas
-
-Podemos presentar los resultados de una manera más organizada utilizando tablas.
-
-Por ejemplo, queremos conocer cuántas personas mencionaron cada preocupación.
-
-Primero calculamos las frecuencias:
+**Identificar el tiempo mínimo de uso**
 
 ````markdown
 ```{r}
-frecuencias <- as.data.frame(
-  table(encuesta$preocupacion)
-)
+min(encuesta$minutos, na.rm = TRUE)
+```
+````
 
-names(frecuencias) <- c(
-  "Preocupación",
-  "Frecuencia"
-)
+Los resultados pueden acompañarse de una explicación escrita que ayude a interpretar la información.
+
+Por ejemplo, después de ejecutar el chunk que calcula `promedio_edad`, podemos incorporar el resultado directamente en el texto:
+
+```markdown
+La edad promedio de las personas encuestadas es de `r round(promedio_edad, 1)` años.
+```
+
+### 8.4.3. Tablas de frecuencias
+
+Para conocer cuántas personas mencionaron cada preocupación, podemos utilizar `table()`.
+
+**Paso 1. Calcular las frecuencias**
+
+````markdown
+```{r}
+frecuencias <- table(encuesta$preocupacion)
 
 frecuencias
 ```
 ````
 
-El resultado será una tabla con las categorías y sus frecuencias.
-
-También podemos calcular porcentajes:
+**Paso 2. Calcular los porcentajes**
 
 ````markdown
 ```{r}
-frecuencias$Porcentaje <-
-  frecuencias$Frecuencia /
-  sum(frecuencias$Frecuencia) * 100
+porcentajes <- prop.table(frecuencias) * 100
 
-frecuencias
+round(porcentajes, 2)
 ```
 ````
 
-De esta manera podemos presentar tanto el número de personas como su proporción respecto al total de la muestra.
+**Paso 3. Construir una tabla con frecuencias y porcentajes**
 
-**Ejemplo de interpretación:**
+````markdown
+```{r}
+tabla_preocupaciones <- data.frame(
+  preocupacion = names(frecuencias),
+  frecuencia = as.vector(frecuencias),
+  porcentaje = round(as.vector(porcentajes), 2)
+)
 
-> La tabla permite identificar cuáles son las preocupaciones que aparecen con mayor frecuencia en la encuesta. En esta muestra ficticia, Economía y Seguridad presentan las frecuencias más altas.
+tabla_preocupaciones
+```
+````
 
-## 8.4.3. Incorporación de gráficas
+**Paso 4. Presentar la tabla dentro del documento**
 
-Una de las ventajas de RMarkdown es que podemos incorporar directamente las gráficas generadas con `ggplot2`.
+Para presentar una tabla con mejor formato podemos utilizar `knitr::kable()`:
 
-Recordemos que en el módulo 7 aprendimos a construir diferentes visualizaciones.
+````markdown
+```{r}
+knitr::kable(
+  tabla_preocupaciones,
+  caption = "Principales preocupaciones de las personas encuestadas"
+)
+```
+````
 
-Ahora utilizaremos algunas de ellas dentro de nuestro documento.
+La función `kable()` permite presentar los resultados como una tabla integrada en el documento.
 
-### Ejemplo 1. Principales preocupaciones
+### 8.4.4. Integración de gráficas con ggplot2
 
-Texto del documento:
+RMarkdown permite incorporar directamente las gráficas generadas con `ggplot2`.
 
-> Para identificar cuáles son las principales preocupaciones de las personas encuestadas, construiremos una gráfica de barras que muestre la frecuencia de cada categoría.
+Primero debemos instalar la biblioteca, si todavía no está instalada. Esta instrucción se ejecuta una sola vez en la consola de RStudio:
 
-Código:
+````r
+install.packages("ggplot2")
+````
+
+Después, debemos cargarla en el documento mediante un chunk:
 
 ````markdown
 ```{r}
 library(ggplot2)
+```
+````
 
+A partir de este momento podemos utilizar sus funciones.
+
+**Gráfica de barras: principales preocupaciones**
+
+````markdown
+```{r}
 ggplot(encuesta, aes(x = preocupacion)) +
   geom_bar(fill = "steelblue") +
   labs(
     title = "Principales preocupaciones",
-    x = "Tipo de preocupación",
+    x = "Preocupación",
     y = "Número de personas"
   ) +
   theme_minimal()
 ```
 ````
 
-La gráfica aparecerá directamente en el documento generado.
+Esta gráfica permite comparar la frecuencia de las diferentes categorías de preocupación.
 
-### Ejemplo 2. Tiempo dedicado a las redes sociales
-
-Texto del documento:
-
-> Para conocer cómo se distribuye el tiempo dedicado a las redes sociales, utilizaremos un histograma de la variable `minutos`.
-
-Código:
+**Histograma: tiempo de uso de redes sociales**
 
 ````markdown
 ```{r}
 ggplot(encuesta, aes(x = minutos)) +
   geom_histogram(
-    bins = 6,
-    fill = "skyblue",
-    color = "black"
+    bins = 10,
+    fill = "darkseagreen",
+    color = "white"
   ) +
   labs(
-    title = "Distribución del tiempo en redes sociales",
-    x = "Minutos diarios",
+    title = "Distribución del tiempo de uso de redes sociales",
+    x = "Minutos de uso",
     y = "Frecuencia"
   ) +
   theme_minimal()
 ```
 ````
 
-### Ejemplo 3. Relación entre tiempo y publicaciones
+El histograma permite observar cómo se distribuyen los tiempos de uso registrados.
 
-Texto del documento:
-
-> Finalmente, exploraremos si existe una relación entre el tiempo dedicado a las redes sociales y el número de publicaciones.
-
-Código:
+**Gráfica de dispersión: tiempo de uso y publicaciones**
 
 ````markdown
 ```{r}
 ggplot(encuesta, aes(x = minutos, y = publicaciones)) +
-  geom_point() +
+  geom_point(color = "steelblue", size = 3) +
   geom_smooth(method = "lm", se = FALSE) +
   labs(
-    title = "Tiempo en redes sociales y publicaciones",
-    x = "Minutos diarios",
+    title = "Tiempo de uso y número de publicaciones",
+    x = "Minutos de uso de redes sociales",
     y = "Número de publicaciones"
   ) +
   theme_minimal()
 ```
 ````
 
-**Interpretación:** podemos observar si existe una tendencia entre ambas variables. Sin embargo, debemos recordar que una asociación entre variables no demuestra una relación de causalidad.
+La gráfica de dispersión permite explorar si existe alguna asociación entre ambas variables. La presencia de una tendencia no implica necesariamente una relación causal.
 
-## 8.4.4. Configuración de las gráficas
+### 8.4.5. Personalización de las gráficas
 
-También podemos controlar las dimensiones de las gráficas mediante opciones de los chunks.
+También es posible modificar el tamaño y la alineación de las gráficas mediante opciones de los chunks.
 
-Por ejemplo:
+| Opción | Función |
+|---|---|
+| `fig.width` | Ancho de la gráfica en pulgadas |
+| `fig.height` | Alto de la gráfica en pulgadas |
+| `fig.align` | Alineación de la gráfica |
+
+Ejemplo:
 
 ````markdown
-```{r, fig.width=7, fig.height=5}
-ggplot(encuesta, aes(x = plataforma)) +
+```{r, fig.width=7, fig.height=5, fig.align="center"}
+ggplot(encuesta, aes(x = preocupacion)) +
   geom_bar(fill = "steelblue") +
+  labs(
+    title = "Principales preocupaciones",
+    x = "Preocupación",
+    y = "Frecuencia"
+  ) +
   theme_minimal()
 ```
 ````
 
-| Parámetro | Descripción |
-|---|---|
-| `fig.width` | Ancho de la gráfica. |
-| `fig.height` | Alto de la gráfica. |
-| `fig.align` | Alineación de la gráfica. |
-
-Ejemplo:
-
-```r
-fig.align = "center"
-```
-
-Esto permite controlar la presentación de las visualizaciones dentro del documento.
-
-### Ejercicio 4. Construyendo un reporte visual
-
-Incorpora al documento:
-
-1. Una tabla de frecuencias de la variable `preocupacion`.
-2. Una gráfica de barras de la variable `plataforma`.
-3. Un histograma de la variable `edad`.
-4. Un diagrama de caja de `minutos` según `plataforma`.
-5. Un párrafo de interpretación para cada visualización.
-
-Utiliza las opciones de configuración para mejorar la presentación de las gráficas.
+De esta manera podemos controlar la presentación de los resultados en el documento final.
 
 ---
 
-# 8.5. Generación de documentos
+## 8.5. Generación de documentos
 
-Una vez que hemos integrado texto, código, tablas y gráficas, podemos generar nuestro documento final.
+Una vez que el documento contiene el texto, el código y los resultados, podemos generar el archivo final.
 
-Este proceso se conoce como *Knit* o compilación.
+### 8.5.1. ¿Qué significa Knit?
 
-## 8.5.1. ¿Qué significa Knit?
-
-Knit es el proceso mediante el cual RMarkdown ejecuta los bloques de código y combina sus resultados con el texto para generar un documento.
+En RStudio, la opción **Knit** permite ejecutar los fragmentos de código y construir el documento final.
 
 Durante este proceso:
 
-1. Se lee el archivo `.Rmd`.
-2. Se ejecutan los bloques de código.
-3. Se recuperan los resultados obtenidos.
-4. Se integran el texto, las tablas y las gráficas.
-5. Se genera el documento en el formato seleccionado.
+1. RMarkdown interpreta el encabezado YAML.
+2. Se ejecutan los chunks de código en orden.
+3. Se generan las tablas y gráficas.
+4. Se integran los resultados con el texto.
+5. Se produce el documento en el formato seleccionado.
 
-## 8.5.2. Generación de un documento HTML
+Es importante recordar que el documento se genera ejecutando nuevamente el código en una sesión independiente. Por ello, los objetos y las bibliotecas necesarios deben estar definidos o cargados dentro del propio archivo.
 
-Para generar nuestro documento:
+### 8.5.2. Formatos de salida
 
-1. Abrir el archivo `analisis_encuesta.Rmd`.
-2. Localizar el botón `Knit` en RStudio.
-3. Seleccionar `Knit to HTML`.
-4. Esperar a que termine la ejecución.
-5. Visualizar el documento generado.
-
-El resultado será un archivo HTML que podremos abrir en cualquier navegador.
-
-**Importante:** RMarkdown ejecuta los bloques de código en un entorno independiente. Por eso, todas las bibliotecas, datos y objetos necesarios deben definirse dentro del documento o cargarse desde archivos externos. No basta con que existan previamente en la consola.
-
-## 8.5.3. Otros formatos de salida
-
-Además de HTML, podemos generar documentos en otros formatos.
+RMarkdown permite generar diferentes tipos de documentos.
 
 | Formato | Características |
 |---|---|
-| HTML | Documento interactivo que puede visualizarse en un navegador. |
-| PDF | Documento de presentación que puede imprimirse. |
-| Word | Documento editable en Microsoft Word. |
+| HTML | Documento que puede abrirse en un navegador. |
+| PDF | Documento adecuado para impresión y distribución. |
+| Word | Documento editable en Microsoft Word o programas compatibles. |
 
-Para modificar el formato de salida, cambiamos el encabezado YAML.
-
-**HTML:**
+Para generar un documento HTML, el encabezado YAML debe incluir:
 
 ```yaml
 output: html_document
 ```
 
-**PDF:**
+Para PDF:
 
 ```yaml
 output: pdf_document
 ```
 
-**Word:**
+Para Word:
 
 ```yaml
 output: word_document
 ```
 
-La generación de PDF requiere una instalación adicional de LaTeX, por lo que en este curso trabajaremos principalmente con HTML.
+**Nota técnica:** la generación de PDF requiere una instalación de LaTeX. Para trabajar en este módulo se recomienda comenzar con HTML, ya que no requiere configurar LaTeX.
+
+### 8.5.3. Requisitos para trabajar con RMarkdown
+
+Es necesario contar con los paquetes correspondientes.
+
+Si todavía no están instalados, ejecutar una sola vez en la consola de RStudio:
+
+````r
+install.packages("rmarkdown")
+install.packages("knitr")
+install.packages("ggplot2")
+````
+
+El paquete `rmarkdown` permite generar los documentos; `knitr` ejecuta e integra los chunks de código; y `ggplot2` se utilizará para las visualizaciones.
+
+No es necesario ejecutar `library(rmarkdown)` para utilizar la opción Knit de RStudio.
 
 ---
 
-# 8.6. Actividad integradora: elaboración de un reporte con RMarkdown
+# PARTE II. EJERCICIOS
 
-Ahora utilizaremos lo aprendido para elaborar un pequeño reporte sobre las preocupaciones juveniles y el uso de redes sociales.
+Los siguientes ejercicios se realizan después de revisar los contenidos teóricos.
 
-El propósito es integrar texto, código, resultados y visualizaciones en un documento que pueda ejecutarse nuevamente.
+## Ejercicio 1. Crear el primer documento RMarkdown
 
-## Instrucciones
+**Objetivo:** reconocer la estructura de un documento RMarkdown.
 
-Utilizando la base de datos `encuesta`, elabora un documento RMarkdown que contenga los siguientes apartados:
+1. Abrir RStudio.
+2. Seleccionar `File > New File > R Markdown`.
+3. Escribir el título: *Mi primer documento reproducible*.
+4. Indicar el nombre del autor.
+5. Seleccionar HTML como formato de salida.
+6. Crear las siguientes secciones utilizando Markdown:
 
-### 1. Portada y presentación
+```markdown
+# Introducción
 
-Incluye:
+## Objetivo
 
-- Título del análisis.
-- Nombre del estudiante.
-- Fecha de elaboración.
+## Desarrollo
 
-### 2. Introducción
+## Resultados
 
-Escribe un párrafo que explique:
+## Conclusiones
+```
 
-- ¿Cuál es el tema de la encuesta?
-- ¿Qué información contiene?
-- ¿Qué se pretende explorar mediante el análisis?
+7. Guardar el archivo con el nombre `mi_primer_documento.Rmd`.
 
-### 3. Descripción de los datos
-
-Incluye:
-
-- Las primeras seis observaciones utilizando `head()`.
-- La estructura de la base utilizando `str()`.
-- Un resumen estadístico utilizando `summary()`.
-
-Explica brevemente qué tipo de información contiene cada variable.
-
-### 4. Análisis de las preocupaciones
-
-Construye una tabla de frecuencias para la variable `preocupacion`.
-
-Agrega una gráfica de barras que permita visualizar cuáles son las principales preocupaciones.
-
-Escribe una interpretación de los resultados.
-
-### 5. Análisis del uso de redes sociales
-
-Construye:
-
-- Una gráfica de barras para comparar las plataformas.
-- Un histograma para visualizar la distribución del tiempo dedicado a las redes sociales.
-- Un diagrama de caja para comparar el tiempo de uso según la plataforma.
-
-Escribe una breve interpretación de cada gráfica.
-
-### 6. Relación entre variables
-
-Construye un diagrama de dispersión para explorar la relación entre `minutos` y `publicaciones`.
-
-Agrega una línea de tendencia utilizando `geom_smooth()`.
-
-Explica qué observas y cuáles son las limitaciones de esta comparación.
-
-### 7. Conclusiones
-
-Escribe un apartado final que responda:
-
-- ¿Cuáles son las principales preocupaciones identificadas?
-- ¿Qué plataforma aparece con mayor frecuencia?
-- ¿Qué patrones se observan en el tiempo dedicado a las redes sociales?
-- ¿Qué relación se observa entre el tiempo de uso y las publicaciones?
-- ¿Qué limitaciones tiene la encuesta?
-
-Recuerda que se trata de una muestra ficticia de 20 observaciones, por lo que no podemos generalizar los resultados a toda la población juvenil.
-
-## Producto esperado
-
-Un documento `.Rmd` y su correspondiente archivo HTML que contenga:
-
-- Texto explicativo.
-- Código de R.
-- Tablas de resultados.
-- Visualizaciones.
-- Interpretación de los resultados.
-- Conclusiones.
-
-El documento deberá ejecutarse correctamente mediante el botón `Knit`, sin depender de objetos creados previamente en la consola.
+**Producto esperado:** un documento RMarkdown con encabezado YAML y secciones organizadas.
 
 ---
 
-# 8.7. Resumen de conceptos y funciones
+## Ejercicio 2. Incorporar código de R
 
-| Elemento | Descripción |
-|---|---|
-| `.Rmd` | Extensión de los archivos RMarkdown. |
-| YAML | Encabezado de configuración del documento. |
-| Markdown | Lenguaje para estructurar y dar formato al texto. |
-| Chunk | Bloque que contiene instrucciones de R. |
-| `echo` | Controla si se muestra el código. |
-| `eval` | Controla si se ejecuta el código. |
-| `include` | Controla si se incorpora el contenido del chunk. |
-| `message` | Controla la visualización de mensajes. |
-| `warning` | Controla la visualización de advertencias. |
-| `fig.width` | Define el ancho de las gráficas. |
-| `fig.height` | Define el alto de las gráficas. |
-| Knit | Ejecuta el documento y genera el archivo de salida. |
+**Objetivo:** integrar código de R y controlar su visualización.
+
+Dentro del documento creado en el ejercicio anterior, agregar los siguientes chunks.
+
+**a) Crear un vector de datos**
+
+````markdown
+```{r}
+calificaciones <- c(8, 9, 7, 10, 8, 9, 6, 10)
+
+calificaciones
+```
+````
+
+**b) Calcular el promedio**
+
+````markdown
+```{r}
+promedio <- mean(calificaciones)
+
+promedio
+```
+````
+
+**c) Obtener el valor máximo y mínimo**
+
+````markdown
+```{r}
+max(calificaciones)
+
+min(calificaciones)
+```
+````
+
+**d) Redondear el promedio**
+
+````markdown
+```{r}
+round(promedio, 2)
+```
+````
+
+Modificar las opciones de los chunks para probar las diferencias entre:
+
+- `echo=TRUE`
+- `echo=FALSE`
+- `eval=FALSE`
+- `include=FALSE`
+
+**Producto esperado:** un documento que integre código, resultados y texto explicativo.
+
+---
+
+## Ejercicio 3. Trabajar con una base de datos
+
+**Objetivo:** crear una base de datos y realizar una exploración inicial.
+
+Utilizar la base `encuesta` definida en la sección 8.4.1.
+
+1. Incorporar en el documento la definición completa de la base.
+2. Mostrar las primeras observaciones.
+3. Revisar la estructura.
+4. Obtener un resumen de las variables.
+5. Calcular la edad promedio.
+6. Calcular el promedio de minutos de uso de redes sociales.
+
+**Producto esperado:** un documento que incluya la base de datos y sus principales características.
+
+---
+
+## Ejercicio 4. Presentar resultados mediante tablas y gráficas
+
+**Objetivo:** integrar tablas y visualizaciones en un documento reproducible.
+
+A partir de la base `encuesta`:
+
+1. Obtener la frecuencia de cada preocupación.
+2. Calcular los porcentajes correspondientes.
+3. Construir una tabla con ambos resultados.
+4. Presentar la tabla mediante `knitr::kable()`.
+5. Elaborar una gráfica de barras de las preocupaciones.
+6. Elaborar un histograma del tiempo de uso de redes sociales.
+7. Elaborar una gráfica de dispersión entre minutos de uso y publicaciones.
+
+En cada gráfica:
+
+- Incluir un título.
+- Etiquetar los ejes.
+- Elegir colores adecuados.
+- Utilizar `theme_minimal()`.
+- Ajustar el tamaño mediante las opciones del chunk.
+
+Agregar una breve interpretación debajo de cada tabla y gráfica.
+
+**Producto esperado:** un documento con resultados descriptivos, una tabla y tres gráficas integradas.
+
+---
+
+## Ejercicio 5. Actividad integradora: elaborar un reporte reproducible
+
+**Objetivo:** integrar los conocimientos del módulo en un documento que comunique los resultados de un análisis de datos.
+
+Utilizando la base `encuesta`, elaborar un reporte con la siguiente estructura:
+
+### 1. Introducción
+
+Explicar brevemente el tema de estudio y el objetivo del análisis.
+
+### 2. Descripción de los datos
+
+- Presentar las variables de la base.
+- Mostrar las primeras observaciones.
+- Describir las características generales de los datos.
+
+### 3. Análisis de las preocupaciones
+
+- Obtener una tabla de frecuencias.
+- Calcular los porcentajes.
+- Incorporar una gráfica de barras.
+- Interpretar los resultados.
+
+### 4. Análisis del uso de redes sociales
+
+- Calcular el promedio de minutos de uso.
+- Elaborar un histograma.
+- Describir el comportamiento de la variable.
+
+### 5. Exploración de la relación entre variables
+
+- Elaborar una gráfica de dispersión entre minutos de uso y publicaciones.
+- Describir el patrón observado.
+- Señalar si parece existir alguna asociación entre las variables.
+
+### 6. Conclusiones
+
+Escribir una conclusión general que responda al objetivo del análisis y recupere los principales hallazgos.
+
+### Requisitos del documento
+
+El reporte deberá:
+
+- Tener encabezado YAML.
+- Incluir la carga de bibliotecas y la definición o importación de los datos.
+- Utilizar encabezados Markdown para organizar las secciones.
+- Integrar texto explicativo y código de R.
+- Incluir tablas y gráficas.
+- Presentar interpretaciones de los resultados.
+- Generarse correctamente mediante Knit.
+
+**Producto final:**
+
+Entregar dos archivos:
+
+1. El documento fuente `analisis_encuesta.Rmd`.
+2. El reporte generado `analisis_encuesta.html`.
+
+---
 
 ## Cierre del módulo
 
-RMarkdown permite integrar en un mismo documento el código, los resultados y las explicaciones de un análisis de datos.
+RMarkdown permite integrar el proceso de análisis de datos y su comunicación en un solo documento. Esto facilita actualizar los resultados, documentar los procedimientos y compartir análisis reproducibles.
 
-Esto facilita la documentación, revisión y reproducción de los procedimientos realizados.
+La elaboración de reportes reproducibles constituye una herramienta importante para el trabajo con datos en las ciencias sociales.
 
-En el siguiente módulo utilizaremos estos conocimientos para desarrollar un análisis exploratorio completo de una base de datos real, desde la preparación de la información hasta la interpretación y comunicación de los resultados.
+## Distribución sugerida del tiempo
 
----
-
-# Distribución del tiempo
-
-| Sección | Tiempo |
-|---|---:|
-| 8.1. Introducción a la programación reproducible | 15 min |
-| 8.2. Estructura y sintaxis Markdown | 30 min |
-| 8.3. Integración de código de R | 40 min |
-| 8.4. Integración de resultados y gráficas | 35 min |
-| 8.5. Generación de documentos | 20 min |
-| 8.6. Actividad integradora | 40 min |
-| **Total** | **180 min** |
+| Sección | Contenido | Tiempo |
+|---|---|---:|
+| 8.1 | Introducción a la programación reproducible | 15 min |
+| 8.2 | Estructura de un documento RMarkdown | 25 min |
+| 8.3 | Integración de código de R | 35 min |
+| 8.4 | Resultados, tablas y gráficas | 40 min |
+| 8.5 | Generación de documentos | 15 min |
+| Ejercicios | Actividades prácticas e integradora | 50 min |
+| **Total** | | **180 min** |
