@@ -1,11 +1,7 @@
 # Módulo 9. Análisis de una base de datos real
 
 **Censo de Población y Vivienda 2020 – INEGI**  
-**Autor:** Nombre del estudiante
-
-> **Versión Markdown para GitHub.** Este archivo permite consultar el contenido, las explicaciones y el código R directamente desde el repositorio. GitHub muestra los bloques de código, pero no ejecuta R ni calcula resultados dinámicos. Para reproducir el análisis y generar el reporte con tablas, gráficas y resultados, utiliza `Modulo_9_Analisis_INEGI_RMarkdown.Rmd` desde RStudio y selecciona **Knit → Knit to HTML**.
-
-Los archivos de datos requeridos son `MuestraInegi-2020-personas.csv` y `MUN.csv`. Deben estar disponibles en el directorio de trabajo indicado por el código.
+**Autor:** Curso R
 
 ---
 
@@ -60,25 +56,9 @@ Para responderla se realizarán dos análisis complementarios:
 
 El propósito es recorrer las principales etapas de un análisis de datos: identificación de variables, importación, exploración, integración, limpieza, transformación, análisis, visualización e interpretación de resultados.
 
-## Cómo utilizar este reporte
-
-Este documento está elaborado con **R Markdown**: combina texto en Markdown, código de R y resultados que se generan al ejecutar los chunks.
-
-Al generar el archivo HTML:
-
-- El índice flotante permite navegar entre las secciones.
-- La numeración organiza automáticamente los apartados.
-- Los fragmentos de código pueden mostrarse u ocultarse.
-- El botón de descarga permite recuperar el código fuente desde el reporte.
-- La fecha y las cifras calculadas mediante expresiones de R en línea se actualizan al volver a generar el documento.
-
-Mantén los dos archivos CSV en el directorio de trabajo de R. En esta versión Markdown, los nombres de archivo aparecen directamente en el código; en el documento `.Rmd` pueden modificarse mediante los parámetros del encabezado YAML.
-
 # Algoritmo general para realizar un análisis de datos
 
-Antes de comenzar a trabajar con R, es importante reconocer que un análisis de datos sigue una secuencia de pasos.
-
-Cada etapa tiene un propósito y contribuye a responder la pregunta de investigación.
+Un análisis de datos sigue una secuencia de pasos. Cada etapa tiene un propósito y contribuye a responder la pregunta de investigación.
 
 ## Secuencia de trabajo
 
@@ -96,61 +76,6 @@ Cada etapa tiene un propósito y contribuye a responder la pregunta de investiga
 | 10 | Interpretar resultados | Explicar los patrones encontrados. |
 | 11 | Elaborar conclusiones | Responder la pregunta inicial y reconocer las limitaciones. |
 | 12 | Comunicar resultados | Presentar el análisis mediante un documento reproducible. |
-
-## Representación del algoritmo
-
-```text
-INICIO
-  |
-  v
-Definir la pregunta de investigación
-  |
-  v
-Identificar la fuente de información
-  |
-  v
-Consultar el diccionario de datos
-  |
-  v
-Importar los archivos
-  |
-  v
-Explorar la estructura de los datos
-  |
-  v
-¿Se necesita integrar otras bases?
-  |
-  +---- SÍ ----> Homologar claves e integrar
-  |                       |
-  +---- NO ---------------+
-  |
-  v
-Evaluar la calidad de los datos
-  |
-  v
-Preparar y transformar las variables
-  |
-  v
-Seleccionar los registros para el análisis
-  |
-  v
-Construir tablas y calcular porcentajes
-  |
-  v
-Generar visualizaciones
-  |
-  v
-Interpretar los resultados
-  |
-  v
-Elaborar conclusiones y reconocer limitaciones
-  |
-  v
-Presentar el análisis en R Markdown
-  |
-  v
-FIN
-```
 
 A lo largo del módulo se desarrollará cada una de estas etapas utilizando una base de datos real.
 
