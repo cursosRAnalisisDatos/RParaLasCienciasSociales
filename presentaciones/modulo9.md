@@ -1,21 +1,45 @@
----
-title: "Análisis de una base de datos real"
-subtitle: "Censo de Población y Vivienda 2020 – INEGI"
-output:
-  html_document:
-    toc: true
-    toc_depth: 3
-    number_sections: true
-    df_print: paged
+# Módulo 9. Análisis de una base de datos real
+
+**Censo de Población y Vivienda 2020 – INEGI**  
+**Autor:** Nombre del estudiante
+
+> **Versión Markdown para GitHub.** Este archivo permite consultar el contenido, las explicaciones y el código R directamente desde el repositorio. GitHub muestra los bloques de código, pero no ejecuta R ni calcula resultados dinámicos. Para reproducir el análisis y generar el reporte con tablas, gráficas y resultados, utiliza `Modulo_9_Analisis_INEGI_RMarkdown.Rmd` desde RStudio y selecciona **Knit → Knit to HTML**.
+
+Los archivos de datos requeridos son `MuestraInegi-2020-personas.csv` y `MUN.csv`. Deben estar disponibles en el directorio de trabajo indicado por el código.
+
 ---
 
-```{r setup, include=FALSE}
+## Configuración del entorno R
+
+El documento R Markdown utiliza `ggplot2` para las visualizaciones y `knitr` para controlar la presentación de los resultados. El siguiente bloque muestra la configuración utilizada al generar el reporte HTML.
+
+```r
 knitr::opts_chunk$set(
   echo = TRUE,
+  eval = TRUE,
+  message = FALSE,
   warning = FALSE,
-  message = FALSE
+  comment = "#>",
+  collapse = TRUE,
+  fig.align = "center",
+  fig.width = 8,
+  fig.height = 5,
+  dpi = 120,
+  out.width = "90%",
+  cache = FALSE
 )
+
+options(
+  width = 100,
+  scipen = 999
+)
+
+library(ggplot2)
 ```
+
+## Nota sobre la ejecución del código
+
+Los bloques siguientes contienen código R convertido desde los chunks del documento R Markdown. En GitHub se presentan como código fuente: **no se ejecutan dentro de la página**. Para ejecutar el análisis y obtener tablas y gráficas, utiliza el archivo `.Rmd` en RStudio. El bloque de configuración anterior documenta los ajustes del reporte; las opciones `knitr::opts_chunk$set()` se aplican al generar documentos R Markdown.
 
 # Introducción
 
@@ -35,6 +59,20 @@ Para responderla se realizarán dos análisis complementarios:
 2. Comparar la condición de actividad económica entre las personas que asisten y no asisten a la escuela, considerando a la población de 12 años y más.
 
 El propósito es recorrer las principales etapas de un análisis de datos: identificación de variables, importación, exploración, integración, limpieza, transformación, análisis, visualización e interpretación de resultados.
+
+## Cómo utilizar este reporte
+
+Este documento está elaborado con **R Markdown**: combina texto en Markdown, código de R y resultados que se generan al ejecutar los chunks.
+
+Al generar el archivo HTML:
+
+- El índice flotante permite navegar entre las secciones.
+- La numeración organiza automáticamente los apartados.
+- Los fragmentos de código pueden mostrarse u ocultarse.
+- El botón de descarga permite recuperar el código fuente desde el reporte.
+- La fecha y las cifras calculadas mediante expresiones de R en línea se actualizan al volver a generar el documento.
+
+Mantén los dos archivos CSV en el directorio de trabajo de R. En esta versión Markdown, los nombres de archivo aparecen directamente en el código; en el documento `.Rmd` pueden modificarse mediante los parámetros del encabezado YAML.
 
 # Algoritmo general para realizar un análisis de datos
 
@@ -108,7 +146,7 @@ Interpretar los resultados
 Elaborar conclusiones y reconocer limitaciones
   |
   v
-Presentar el análisis en RMarkdown
+Presentar el análisis en R Markdown
   |
   v
 FIN
@@ -190,7 +228,23 @@ Se utilizará `read.csv()`, que permite leer archivos delimitados por comas y al
 
 Inicialmente, las variables se importarán como texto para conservar sus códigos originales.
 
-```{r}
+```r
+if (!file.exists("MuestraInegi-2020-personas.csv")) {
+  stop(
+    "No se encontró el archivo de personas: ",
+    "MuestraInegi-2020-personas.csv",
+    ". Coloque el CSV en la carpeta del proyecto o ajuste el parámetro correspondiente."
+  )
+}
+
+if (!file.exists("MUN.csv")) {
+  stop(
+    "No se encontró el catálogo geográfico: ",
+    "MUN.csv",
+    ". Coloque el CSV en la carpeta del proyecto o ajuste el parámetro correspondiente."
+  )
+}
+
 datos <- read.csv(
   "MuestraInegi-2020-personas.csv",
   stringsAsFactors = FALSE,
@@ -202,6 +256,26 @@ municipios <- read.csv(
   stringsAsFactors = FALSE,
   colClasses = "character"
 )
+
+variables_personas <- c("EDAD", "ASISTEN", "CONACT", "ENT", "MUN")
+variables_municipios <- c("CVE_ENT", "CVE_MUN", "NOM_ENT", "NOM_MUN")
+
+faltan_personas <- setdiff(variables_personas, names(datos))
+faltan_municipios <- setdiff(variables_municipios, names(municipios))
+
+if (length(faltan_personas) > 0) {
+  stop(
+    "Faltan variables en el archivo de personas: ",
+    paste(faltan_personas, collapse = ", ")
+  )
+}
+
+if (length(faltan_municipios) > 0) {
+  stop(
+    "Faltan variables en MUN.csv: ",
+    paste(faltan_municipios, collapse = ", ")
+  )
+}
 ```
 
 Se han creado dos objetos:
@@ -215,25 +289,25 @@ Antes de realizar cualquier transformación es necesario conocer cómo están or
 
 Se utilizarán algunas funciones estudiadas durante el curso.
 
-```{r}
+```r
 dim(datos)
 ```
 
 La función `dim()` devuelve el número de filas y columnas.
 
-```{r}
+```r
 names(datos)
 ```
 
 `names()` permite conocer los nombres de las variables.
 
-```{r}
+```r
 str(datos)
 ```
 
 `str()` muestra la estructura del objeto y los tipos de datos.
 
-```{r}
+```r
 head(datos)
 ```
 
@@ -241,11 +315,11 @@ head(datos)
 
 También podemos obtener un resumen general:
 
-```{r}
+```r
 summary(datos)
 ```
 
-La base contiene `r nrow(datos)` registros y `r ncol(datos)` variables.
+Al ejecutar el análisis en R, `nrow(datos)` permite obtener el número de registros y `ncol(datos)` el número de variables. Estos valores dependen de los archivos CSV utilizados.
 
 **Pregunta de análisis:**
 
@@ -257,7 +331,7 @@ La base contiene `r nrow(datos)` registros y `r ncol(datos)` variables.
 
 Se realiza el mismo procedimiento con el archivo de municipios.
 
-```{r}
+```r
 dim(municipios)
 
 names(municipios)
@@ -290,39 +364,40 @@ Por ejemplo:
 
 Se utilizará `sprintf()` para completar con ceros a la izquierda cuando sea necesario.
 
-```{r}
-datos$CLAVE_ENT <- sprintf(
-  "%02d",
-  as.integer(datos$ENT)
-)
+```r
+formatear_clave <- function(x, ancho) {
+  x_num <- suppressWarnings(as.integer(trimws(x)))
+  resultado <- rep(NA_character_, length(x_num))
+  validos <- !is.na(x_num)
 
-datos$CLAVE_MUN <- sprintf(
-  "%03d",
-  as.integer(datos$MUN)
-)
+  resultado[validos] <- sprintf(
+    paste0("%0", ancho, "d"),
+    x_num[validos]
+  )
 
-municipios$CLAVE_ENT <- sprintf(
-  "%02d",
-  as.integer(municipios$CVE_ENT)
-)
+  resultado
+}
 
-municipios$CLAVE_MUN <- sprintf(
-  "%03d",
-  as.integer(municipios$CVE_MUN)
-)
+datos$CLAVE_ENT <- formatear_clave(datos$ENT, 2)
+datos$CLAVE_MUN <- formatear_clave(datos$MUN, 3)
+
+municipios$CLAVE_ENT <- formatear_clave(municipios$CVE_ENT, 2)
+municipios$CLAVE_MUN <- formatear_clave(municipios$CVE_MUN, 3)
 ```
 
 Posteriormente, se concatenan las claves de entidad y municipio mediante `paste0()`.
 
-```{r}
-datos$CLAVE_ENT_MUN <- paste0(
-  datos$CLAVE_ENT,
-  datos$CLAVE_MUN
+```r
+datos$CLAVE_ENT_MUN <- ifelse(
+  is.na(datos$CLAVE_ENT) | is.na(datos$CLAVE_MUN),
+  NA_character_,
+  paste0(datos$CLAVE_ENT, datos$CLAVE_MUN)
 )
 
-municipios$CLAVE_ENT_MUN <- paste0(
-  municipios$CLAVE_ENT,
-  municipios$CLAVE_MUN
+municipios$CLAVE_ENT_MUN <- ifelse(
+  is.na(municipios$CLAVE_ENT) | is.na(municipios$CLAVE_MUN),
+  NA_character_,
+  paste0(municipios$CLAVE_ENT, municipios$CLAVE_MUN)
 )
 ```
 
@@ -340,7 +415,8 @@ Las claves integradas permitirán identificar los registros geográficos corresp
 
 Antes de integrar las bases se revisa que el catálogo no tenga claves duplicadas.
 
-```{r}
+```r
+sum(is.na(municipios$CLAVE_ENT_MUN))
 sum(duplicated(municipios$CLAVE_ENT_MUN))
 ```
 
@@ -348,7 +424,11 @@ El resultado esperado es cero.
 
 Si aparecen claves duplicadas, será necesario revisar el catálogo antes de continuar, porque podrían multiplicarse los registros durante la integración.
 
-```{r}
+```r
+if (anyNA(municipios$CLAVE_ENT_MUN)) {
+  stop("El catálogo contiene claves geográficas faltantes o no válidas.")
+}
+
 if (anyDuplicated(municipios$CLAVE_ENT_MUN) > 0) {
   stop("El catálogo contiene claves geográficas duplicadas. Revise el archivo MUN.csv.")
 }
@@ -360,7 +440,7 @@ Se utilizará `merge()` para relacionar ambas bases.
 
 Primero se guarda el orden original de los registros.
 
-```{r}
+```r
 datos$ORDEN <- seq_len(nrow(datos))
 
 registrosOriginales <- nrow(datos)
@@ -368,7 +448,7 @@ registrosOriginales <- nrow(datos)
 
 Ahora se realiza la integración.
 
-```{r}
+```r
 datos <- merge(
   datos,
   municipios[, c(
@@ -384,7 +464,7 @@ datos <- merge(
 
 Se recupera el orden original.
 
-```{r}
+```r
 datos <- datos[order(datos$ORDEN), ]
 
 datos$ORDEN <- NULL
@@ -396,7 +476,7 @@ El argumento `all.x = TRUE` permite conservar todos los registros de personas, a
 
 Se verifica que la integración no haya aumentado el número de registros.
 
-```{r}
+```r
 nrow(datos)
 
 registrosOriginales
@@ -408,7 +488,7 @@ El resultado esperado de la última instrucción es `TRUE`.
 
 También se revisa si existen registros sin correspondencia geográfica.
 
-```{r}
+```r
 faltantesEntidad <- sum(is.na(datos$NOM_ENT))
 
 faltantesMunicipio <- sum(is.na(datos$NOM_MUN))
@@ -424,7 +504,7 @@ Estos resultados indican cuántos registros no encontraron correspondencia en el
 
 Se puede conocer cómo se distribuyen los registros por entidad federativa.
 
-```{r}
+```r
 tablaEntidad <- as.data.frame(
   table(datos$NOM_ENT)
 )
@@ -446,7 +526,7 @@ knitr::kable(
 
 También se identifican los municipios representados.
 
-```{r}
+```r
 tablaMunicipios <- as.data.frame(
   table(
     datos$NOM_ENT,
@@ -490,7 +570,7 @@ La variable `EDAD` contiene la edad de las personas en años cumplidos.
 
 Como se importó inicialmente como texto, es necesario convertirla a formato numérico.
 
-```{r}
+```r
 datos$EDAD <- suppressWarnings(
   as.numeric(datos$EDAD)
 )
@@ -498,13 +578,13 @@ datos$EDAD <- suppressWarnings(
 
 El código 999 se considera no especificado y se transforma en un valor faltante.
 
-```{r}
+```r
 datos$EDAD[datos$EDAD == 999] <- NA
 ```
 
 Se obtiene un resumen estadístico.
 
-```{r}
+```r
 summary(datos$EDAD)
 ```
 
@@ -520,7 +600,7 @@ El resumen permite identificar valores mínimos, máximos, medianas y cuartiles.
 
 Se revisa la frecuencia de los códigos originales.
 
-```{r}
+```r
 tablaAsistenOriginal <- table(
   datos$ASISTEN,
   useNA = "ifany"
@@ -535,7 +615,7 @@ Esto permite conocer cuántos registros corresponden a cada código.
 
 Se realiza el mismo procedimiento para la condición de actividad económica.
 
-```{r}
+```r
 tablaConactOriginal <- table(
   datos$CONACT,
   useNA = "ifany"
@@ -554,7 +634,7 @@ tablaConactOriginal
 
 Se revisan los valores faltantes de las variables de la base.
 
-```{r}
+```r
 faltantes <- colSums(
   is.na(datos)
 )
@@ -583,15 +663,18 @@ La variable `ASISTEN` utiliza códigos numéricos almacenados como texto.
 
 Se creará una nueva variable llamada `asistencia` con categorías descriptivas.
 
-```{r}
-datos$asistencia <- ifelse(
-  datos$ASISTEN == "1",
-  "Sí",
+```r
+datos$asistencia <- factor(
   ifelse(
-    datos$ASISTEN == "3",
-    "No",
-    NA
-  )
+    datos$ASISTEN == "1",
+    "Sí",
+    ifelse(
+      datos$ASISTEN == "3",
+      "No",
+      NA
+    )
+  ),
+  levels = c("Sí", "No")
 )
 ```
 
@@ -604,7 +687,7 @@ El código 9 y los registros sin información válida quedarán como valores fal
 
 Se revisa la transformación.
 
-```{r}
+```r
 table(
   datos$asistencia,
   useNA = "ifany"
@@ -615,31 +698,38 @@ table(
 
 Se agruparán los códigos originales de `CONACT` en tres categorías.
 
-```{r}
-datos$actividad <- ifelse(
-  datos$CONACT %in% c("10", as.character(13:20)),
-  "Ocupada",
+```r
+datos$actividad <- factor(
   ifelse(
-    datos$CONACT == "30",
-    "Desocupada",
+    datos$CONACT %in% c("10", as.character(13:20)),
+    "Ocupada",
     ifelse(
-      datos$CONACT %in% c(
-        "40",
-        "50",
-        "60",
-        "70",
-        "80"
-      ),
-      "No económicamente activa",
-      NA
+      datos$CONACT == "30",
+      "Desocupada",
+      ifelse(
+        datos$CONACT %in% c(
+          "40",
+          "50",
+          "60",
+          "70",
+          "80"
+        ),
+        "No económicamente activa",
+        NA
+      )
     )
+  ),
+  levels = c(
+    "Ocupada",
+    "Desocupada",
+    "No económicamente activa"
   )
 )
 ```
 
 Se revisa la nueva clasificación.
 
-```{r}
+```r
 table(
   datos$actividad,
   useNA = "ifany"
@@ -662,7 +752,7 @@ Para estudiar la asistencia escolar se consideran las personas que cumplen las s
 
 Se crea una nueva base llamada `datosEscolar`.
 
-```{r}
+```r
 datosEscolar <- datos[
   !is.na(datos$EDAD) &
   datos$EDAD >= 3 &
@@ -672,7 +762,7 @@ datosEscolar <- datos[
 
 Se revisan sus dimensiones.
 
-```{r}
+```r
 dim(datosEscolar)
 ```
 
@@ -689,7 +779,7 @@ Para facilitar las comparaciones se agruparán las edades en cuatro categorías:
 
 Se utilizará `cut()` para construir la variable `grupo_edad`.
 
-```{r}
+```r
 datosEscolar$grupo_edad <- cut(
   datosEscolar$EDAD,
   breaks = c(2, 11, 17, 24, Inf),
@@ -705,7 +795,7 @@ datosEscolar$grupo_edad <- cut(
 
 Se revisa la distribución de los grupos.
 
-```{r}
+```r
 table(
   datosEscolar$grupo_edad,
   useNA = "ifany"
@@ -722,7 +812,7 @@ Se consideran los registros que tienen información válida en las tres variable
 - Asistencia escolar.
 - Condición de actividad económica.
 
-```{r}
+```r
 datosRelacion <- datos[
   !is.na(datos$EDAD) &
   datos$EDAD >= 12 &
@@ -733,7 +823,7 @@ datosRelacion <- datos[
 
 Se revisan las dimensiones de las dos bases de análisis.
 
-```{r}
+```r
 nrow(datosEscolar)
 
 nrow(datosRelacion)
@@ -759,7 +849,7 @@ En esta etapa se utilizarán tablas de frecuencia y porcentajes para identificar
 
 Se calcula la frecuencia de personas que asisten y no asisten a la escuela.
 
-```{r}
+```r
 tablaAsistencia <- table(
   datosEscolar$asistencia
 )
@@ -769,7 +859,7 @@ tablaAsistencia
 
 Para conocer la proporción que representa cada categoría se utiliza `prop.table()`.
 
-```{r}
+```r
 porcentajeAsistencia <- round(
   prop.table(tablaAsistencia) * 100,
   2
@@ -784,18 +874,25 @@ Se obtiene una distribución porcentual de la asistencia escolar.
 
 Se construye una tabla de contingencia para relacionar los grupos de edad con la asistencia escolar.
 
-```{r}
+```r
 tablaEdad <- table(
   datosEscolar$grupo_edad,
   datosEscolar$asistencia
 )
+
+# Se excluyen de la tabla porcentual los grupos sin observaciones.
+tablaEdad <- tablaEdad[
+  rowSums(tablaEdad) > 0,
+  ,
+  drop = FALSE
+]
 
 tablaEdad
 ```
 
 Se calculan los porcentajes por grupo de edad.
 
-```{r}
+```r
 porcentajeEdad <- round(
   prop.table(
     tablaEdad,
@@ -804,12 +901,30 @@ porcentajeEdad <- round(
   2
 )
 
-porcentajeEdad
+knitr::kable(
+  as.data.frame.matrix(porcentajeEdad),
+  caption = "Porcentaje de asistencia escolar dentro de cada grupo de edad"
+)
+
+grupo_mayor_asistencia <- rownames(porcentajeEdad)[
+  which.max(porcentajeEdad[, "Sí"])
+]
+
+grupo_menor_asistencia <- rownames(porcentajeEdad)[
+  which.min(porcentajeEdad[, "Sí"])
+]
+
+porcentaje_mayor_asistencia <- max(porcentajeEdad[, "Sí"])
+porcentaje_menor_asistencia <- min(porcentajeEdad[, "Sí"])
 ```
 
 El argumento `margin = 1` indica que los porcentajes se calculan por filas.
 
 Por lo tanto, cada grupo de edad representa el 100% de sus registros.
+
+El código calcula automáticamente el grupo de edad con mayor y menor proporción de asistencia escolar, así como sus porcentajes. Los nombres de los grupos y sus valores concretos se obtienen al ejecutar el documento `.Rmd` con los archivos CSV.
+
+Estos valores se calculan automáticamente a partir de la tabla, por lo que se actualizarán si cambia la base de datos.
 
 **Pregunta de análisis:**
 
@@ -821,18 +936,25 @@ Por lo tanto, cada grupo de edad representa el 100% de sus registros.
 
 Se construye una tabla que relaciona la asistencia escolar con la condición de actividad económica.
 
-```{r}
+```r
 tablaActividad <- table(
   datosRelacion$asistencia,
   datosRelacion$actividad
 )
+
+# Se conservan únicamente las categorías de asistencia con registros.
+tablaActividad <- tablaActividad[
+  rowSums(tablaActividad) > 0,
+  ,
+  drop = FALSE
+]
 
 tablaActividad
 ```
 
 Se calculan los porcentajes por categoría de asistencia.
 
-```{r}
+```r
 porcentajeActividad <- round(
   prop.table(
     tablaActividad,
@@ -841,12 +963,29 @@ porcentajeActividad <- round(
   2
 )
 
-porcentajeActividad
+knitr::kable(
+  as.data.frame.matrix(porcentajeActividad),
+  caption = "Condición de actividad económica según asistencia escolar (%)"
+)
+
+categoria_mas_frecuente_asistentes <- if ("Sí" %in% rownames(porcentajeActividad)) {
+  names(which.max(porcentajeActividad["Sí", ]))
+} else {
+  "No hay registros suficientes"
+}
+
+categoria_mas_frecuente_no_asistentes <- if ("No" %in% rownames(porcentajeActividad)) {
+  names(which.max(porcentajeActividad["No", ]))
+} else {
+  "No hay registros suficientes"
+}
 ```
 
 Cada fila representa el 100% de las personas de una categoría de asistencia.
 
 Esto permite comparar cómo se distribuye la condición de actividad económica entre quienes asisten y quienes no asisten a la escuela.
+
+El código identifica automáticamente la categoría de actividad económica más frecuente entre quienes asisten y entre quienes no asisten a la escuela. Los nombres concretos se obtienen al ejecutar el documento `.Rmd` con los archivos CSV.
 
 **Pregunta de análisis:**
 
@@ -860,17 +999,13 @@ Las tablas permiten organizar y resumir la información, mientras que las gráfi
 
 Para esta etapa se utilizará `ggplot2`, paquete estudiado anteriormente en el curso.
 
-```{r}
-library(ggplot2)
-```
-
 ## Asistencia escolar según grupo de edad
 
 Se construirá una gráfica de barras apiladas al 100%.
 
 Este tipo de gráfica permite comparar la proporción de personas que asisten y no asisten a la escuela dentro de cada grupo de edad.
 
-```{r}
+```r
 ggplot(
   datosEscolar,
   aes(
@@ -899,7 +1034,9 @@ ggplot(
 
 La gráfica permite observar cómo cambia la proporción de asistencia escolar entre los diferentes grupos de edad.
 
-Es importante identificar en qué grupos se concentra una mayor proporción de personas que asisten y en cuáles aumenta la proporción de quienes no asisten.
+En cada grupo, las barras representan el 100% de los registros con información válida de asistencia. Por ello, la comparación se realiza entre proporciones y no entre cantidades absolutas.
+
+La tabla de porcentajes anterior permite identificar con precisión qué grupos presentan mayor asistencia y en cuáles aumenta la proporción de personas que no asisten.
 
 ## Condición de actividad según asistencia escolar
 
@@ -907,7 +1044,7 @@ Se construirá una segunda gráfica de barras apiladas al 100%.
 
 El propósito es comparar la distribución de la condición de actividad económica entre quienes asisten y quienes no asisten a la escuela.
 
-```{r}
+```r
 ggplot(
   datosRelacion,
   aes(
@@ -1001,3 +1138,31 @@ Documentación consultada:
 - Ficha de metadatos de la variable CONACT.
 
 La descripción y codificación de las variables se obtuvo de la documentación oficial del INEGI. Los archivos CSV utilizados corresponden a los datos de ejemplo proporcionados para el ejercicio.
+
+
+# Reproducibilidad y entrega
+
+Antes de entregar el reporte, comprueba lo siguiente:
+
+1. El documento `.Rmd` y los dos archivos CSV están disponibles en las rutas indicadas.
+2. El reporte se genera desde el inicio mediante **Knit**, sin depender de objetos creados manualmente en la consola.
+3. Las tablas y gráficas aparecen en el HTML.
+4. Las claves geográficas no presentan duplicados en el catálogo.
+5. La integración conserva el número original de registros.
+6. Las conclusiones se redactan a partir de los resultados obtenidos al ejecutar el documento.
+
+Entrega el archivo fuente `.Rmd` y el reporte generado `.html`. El HTML permite consultar los resultados; el `.Rmd` permite reproducir, revisar y modificar el análisis.
+
+---
+
+## Archivos recomendados para el repositorio
+
+Se recomienda conservar los siguientes archivos en GitHub:
+
+- `Modulo_9_Analisis_INEGI_RMarkdown.Rmd`: documento fuente reproducible. Ejecuta el código, calcula resultados y genera el reporte.
+- `Modulo_9_Analisis_INEGI.md`: versión de consulta para GitHub. Permite leer las explicaciones y revisar el código, pero no ejecuta los bloques.
+- `Modulo_9_Analisis_INEGI.html`: reporte generado desde RStudio, con los resultados, tablas y gráficas de la ejecución.
+
+### ¿Cómo mantenerlos actualizados?
+
+Realiza los cambios primero en el archivo `.Rmd`. Después actualiza esta versión `.md` para mantener sincronizada la documentación del repositorio. Cuando cambien los datos o el código, vuelve a generar el HTML desde RStudio.
