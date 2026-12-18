@@ -19,32 +19,123 @@ knitr::opts_chunk$set(
 
 # Introducción
 
-En este reporte se analiza una muestra de microdatos del Censo de Población y Vivienda 2020 del Instituto Nacional de Estadística y Geografía (INEGI).
+En este módulo se integrarán los conocimientos adquiridos durante el curso para desarrollar un análisis exploratorio de una base de datos real del Censo de Población y Vivienda 2020 del Instituto Nacional de Estadística y Geografía (INEGI).
 
-El objetivo es explorar la relación entre la asistencia escolar y la condición de actividad económica de las personas, considerando su edad.
+A diferencia de los ejercicios anteriores, en los que se trabajaron funciones y procedimientos de manera individual, ahora se desarrollará un análisis que permitirá aplicar diferentes herramientas de R dentro de un mismo proyecto.
 
-La pregunta que orienta el análisis es:
+El ejercicio utilizará información relacionada con la edad, la asistencia escolar y la condición de actividad económica de las personas.
+
+La pregunta general que orienta el análisis es:
 
 **¿Cómo se relacionan la asistencia escolar y la condición de actividad económica de las personas según su edad?**
 
-El ejercicio tiene una finalidad didáctica. Se busca mostrar las etapas de un análisis de datos, desde la identificación de las variables hasta la elaboración de tablas, gráficas e interpretaciones.
+Para responderla se realizarán dos análisis complementarios:
 
-# 1. Fuente de información y variables
+1. Examinar cómo cambia la asistencia escolar entre diferentes grupos de edad.
+2. Comparar la condición de actividad económica entre las personas que asisten y no asisten a la escuela, considerando a la población de 12 años y más.
 
-## 1.1. Fuente de información
+El propósito es recorrer las principales etapas de un análisis de datos: identificación de variables, importación, exploración, integración, limpieza, transformación, análisis, visualización e interpretación de resultados.
+
+# Algoritmo general para realizar un análisis de datos
+
+Antes de comenzar a trabajar con R, es importante reconocer que un análisis de datos sigue una secuencia de pasos.
+
+Cada etapa tiene un propósito y contribuye a responder la pregunta de investigación.
+
+## Secuencia de trabajo
+
+| Paso | Etapa | Actividad |
+|---|---|---|
+| 1 | Definir el problema | Establecer qué se desea investigar. |
+| 2 | Identificar los datos | Localizar la fuente de información y consultar el diccionario de datos. |
+| 3 | Importar los datos | Leer los archivos y almacenarlos en objetos de R. |
+| 4 | Explorar los datos | Examinar dimensiones, nombres, estructura y registros. |
+| 5 | Integrar información | Relacionar diferentes bases mediante identificadores comunes, cuando sea necesario. |
+| 6 | Evaluar la calidad | Identificar valores faltantes, códigos especiales y posibles inconsistencias. |
+| 7 | Preparar los datos | Convertir variables, recodificar categorías y seleccionar registros. |
+| 8 | Analizar los datos | Construir tablas de frecuencia, calcular porcentajes y comparar variables. |
+| 9 | Visualizar resultados | Representar gráficamente la información. |
+| 10 | Interpretar resultados | Explicar los patrones encontrados. |
+| 11 | Elaborar conclusiones | Responder la pregunta inicial y reconocer las limitaciones. |
+| 12 | Comunicar resultados | Presentar el análisis mediante un documento reproducible. |
+
+## Representación del algoritmo
+
+```text
+INICIO
+  |
+  v
+Definir la pregunta de investigación
+  |
+  v
+Identificar la fuente de información
+  |
+  v
+Consultar el diccionario de datos
+  |
+  v
+Importar los archivos
+  |
+  v
+Explorar la estructura de los datos
+  |
+  v
+¿Se necesita integrar otras bases?
+  |
+  +---- SÍ ----> Homologar claves e integrar
+  |                       |
+  +---- NO ---------------+
+  |
+  v
+Evaluar la calidad de los datos
+  |
+  v
+Preparar y transformar las variables
+  |
+  v
+Seleccionar los registros para el análisis
+  |
+  v
+Construir tablas y calcular porcentajes
+  |
+  v
+Generar visualizaciones
+  |
+  v
+Interpretar los resultados
+  |
+  v
+Elaborar conclusiones y reconocer limitaciones
+  |
+  v
+Presentar el análisis en RMarkdown
+  |
+  v
+FIN
+```
+
+A lo largo del módulo se desarrollará cada una de estas etapas utilizando una base de datos real.
+
+# Fuente de información y variables
+
+## Fuente de información
 
 La información proviene de los microdatos del Cuestionario Básico del Censo de Población y Vivienda 2020 del INEGI.
 
-Se utilizaron dos archivos:
+Para el ejercicio se utilizarán dos archivos:
 
 - `MuestraInegi-2020-personas.csv`: contiene registros de personas y sus características.
 - `MUN.csv`: contiene las claves geográficas y los nombres de entidades y municipios.
 
-## 1.2. Identificación de las variables
+El primer archivo contiene la información que se analizará, mientras que el segundo permitirá complementar los registros con información geográfica.
 
-Para conocer el significado de las variables se consultó el diccionario de datos de la tabla Personas y las fichas correspondientes de la Red Nacional de Metadatos del INEGI.
+## Identificación de las variables
 
-Las variables utilizadas son:
+Antes de comenzar el análisis es necesario conocer qué información contiene cada variable y qué significan sus códigos.
+
+Para ello se consulta el diccionario de datos de la tabla Personas y las fichas correspondientes de la Red Nacional de Metadatos del INEGI.
+
+Las variables principales son:
 
 | Variable | Descripción |
 |---|---|
@@ -54,9 +145,7 @@ Las variables utilizadas son:
 | `ENT` | Clave de entidad federativa. |
 | `MUN` | Clave de municipio o demarcación territorial. |
 
-### Códigos de las variables
-
-La variable `ASISTEN` utiliza los siguientes códigos:
+### Códigos de la variable ASISTEN
 
 | Código | Significado |
 |---|---|
@@ -66,12 +155,12 @@ La variable `ASISTEN` utiliza los siguientes códigos:
 
 Su universo corresponde a residentes habituales de tres años cumplidos o más.
 
-La variable `CONACT` utiliza los siguientes códigos:
+### Códigos de la variable CONACT
 
 | Código | Significado |
 |---|---|
 | 10 | Trabajó |
-| 13 a 19 | Se rescata que trabaja mediante la verificación de actividad |
+| 13 a 19 | Se identifica que trabaja mediante la verificación de actividad |
 | 20 | Tenía trabajo, pero no trabajó |
 | 30 | Buscó trabajo |
 | 40 | Pensionada(o) o jubilada(o) |
@@ -83,19 +172,23 @@ La variable `CONACT` utiliza los siguientes códigos:
 
 Su universo corresponde a residentes habituales de 12 años cumplidos o más.
 
-Para el análisis se agruparán las respuestas de `CONACT` en tres categorías:
+Para facilitar el análisis se agruparán los códigos de `CONACT` en tres categorías:
 
-- Ocupada: códigos 10 y 13 al 20.
-- Desocupada: código 30.
-- No económicamente activa: códigos 40, 50, 60, 70 y 80.
+- **Ocupada:** códigos 10 y 13 al 20.
+- **Desocupada:** código 30.
+- **No económicamente activa:** códigos 40, 50, 60, 70 y 80.
 
-Los códigos no especificados o no contemplados se excluirán del análisis de actividad.
+Los códigos no especificados o no contemplados se excluirán del análisis de actividad económica.
 
-# 2. Importación y exploración de los datos
+# Importación y exploración de los datos
 
-## 2.1. Importación de archivos
+## Importación de archivos
 
-Se importan los dos archivos CSV. Las variables se leen inicialmente como texto para conservar los códigos originales.
+El primer paso práctico consiste en importar los archivos CSV a R.
+
+Se utilizará `read.csv()`, que permite leer archivos delimitados por comas y almacenar su contenido en objetos.
+
+Inicialmente, las variables se importarán como texto para conservar sus códigos originales.
 
 ```{r}
 datos <- read.csv(
@@ -111,44 +204,117 @@ municipios <- read.csv(
 )
 ```
 
-## 2.2. Dimensiones y estructura
+Se han creado dos objetos:
 
-Se revisan las dimensiones, los nombres de las variables y los primeros registros.
+- `datos`: contiene la información de las personas.
+- `municipios`: contiene el catálogo geográfico.
+
+## Exploración de la estructura
+
+Antes de realizar cualquier transformación es necesario conocer cómo están organizados los datos.
+
+Se utilizarán algunas funciones estudiadas durante el curso.
 
 ```{r}
 dim(datos)
+```
+
+La función `dim()` devuelve el número de filas y columnas.
+
+```{r}
 names(datos)
+```
+
+`names()` permite conocer los nombres de las variables.
+
+```{r}
 str(datos)
+```
+
+`str()` muestra la estructura del objeto y los tipos de datos.
+
+```{r}
 head(datos)
+```
+
+`head()` permite visualizar los primeros registros.
+
+También podemos obtener un resumen general:
+
+```{r}
+summary(datos)
 ```
 
 La base contiene `r nrow(datos)` registros y `r ncol(datos)` variables.
 
-## 2.3. Exploración del catálogo geográfico
+**Pregunta de análisis:**
+
+¿Por qué es importante explorar una base de datos antes de comenzar a trabajar con ella?
+
+**Respuesta orientativa:** porque permite conocer su estructura, identificar las variables disponibles, reconocer los tipos de datos y detectar posibles problemas antes de realizar el análisis.
+
+## Exploración del catálogo geográfico
+
+Se realiza el mismo procedimiento con el archivo de municipios.
 
 ```{r}
 dim(municipios)
+
 names(municipios)
+
+str(municipios)
+
 head(municipios)
 ```
 
-El catálogo contiene las claves de las entidades y municipios, así como sus nombres. Se utilizará para complementar la información geográfica de la base de personas.
+Este archivo contiene las claves geográficas y los nombres de entidades y municipios.
 
-# 3. Integración de las bases de datos
+Su información se utilizará para complementar los registros de personas.
 
-La base de personas contiene las claves `ENT` y `MUN`. Para facilitar la interpretación, se incorporarán los nombres de entidad y municipio mediante el catálogo geográfico.
+# Integración de las bases de datos
 
-## 3.1. Homologación de claves
+La base de personas contiene las claves `ENT` y `MUN`, pero no necesariamente los nombres completos de las entidades y municipios.
 
-Se preparan las claves para que tengan la misma longitud y puedan utilizarse como identificadores de integración.
+Para incorporar esta información se utilizará el catálogo geográfico.
+
+Este procedimiento permite relacionar dos bases mediante identificadores comunes.
+
+## Homologación de claves
+
+Las claves geográficas deben tener la misma longitud para poder utilizarlas como identificadores de integración.
+
+Por ejemplo:
+
+- Una entidad debe tener dos dígitos.
+- Un municipio debe tener tres dígitos.
+
+Se utilizará `sprintf()` para completar con ceros a la izquierda cuando sea necesario.
 
 ```{r}
-datos$CLAVE_ENT <- sprintf("%02d", as.integer(datos$ENT))
-datos$CLAVE_MUN <- sprintf("%03d", as.integer(datos$MUN))
+datos$CLAVE_ENT <- sprintf(
+  "%02d",
+  as.integer(datos$ENT)
+)
 
-municipios$CLAVE_ENT <- sprintf("%02d", as.integer(municipios$CVE_ENT))
-municipios$CLAVE_MUN <- sprintf("%03d", as.integer(municipios$CVE_MUN))
+datos$CLAVE_MUN <- sprintf(
+  "%03d",
+  as.integer(datos$MUN)
+)
 
+municipios$CLAVE_ENT <- sprintf(
+  "%02d",
+  as.integer(municipios$CVE_ENT)
+)
+
+municipios$CLAVE_MUN <- sprintf(
+  "%03d",
+  as.integer(municipios$CVE_MUN)
+)
+```
+
+Posteriormente, se concatenan las claves de entidad y municipio mediante `paste0()`.
+
+```{r}
 datos$CLAVE_ENT_MUN <- paste0(
   datos$CLAVE_ENT,
   datos$CLAVE_MUN
@@ -160,50 +326,117 @@ municipios$CLAVE_ENT_MUN <- paste0(
 )
 ```
 
-## 3.2. Integración mediante `merge()`
+Por ejemplo:
 
-Se integran los nombres geográficos a la base de personas. Se utiliza `all.x = TRUE` para conservar todos los registros de personas.
+| Entidad | Municipio | Clave integrada |
+|---|---|---|
+| 9 | 2 | 09002 |
+| 15 | 33 | 15033 |
+| 1 | 1 | 01001 |
+
+Las claves integradas permitirán identificar los registros geográficos correspondientes.
+
+## Comprobación de las claves
+
+Antes de integrar las bases se revisa que el catálogo no tenga claves duplicadas.
+
+```{r}
+sum(duplicated(municipios$CLAVE_ENT_MUN))
+```
+
+El resultado esperado es cero.
+
+Si aparecen claves duplicadas, será necesario revisar el catálogo antes de continuar, porque podrían multiplicarse los registros durante la integración.
+
+```{r}
+if (anyDuplicated(municipios$CLAVE_ENT_MUN) > 0) {
+  stop("El catálogo contiene claves geográficas duplicadas. Revise el archivo MUN.csv.")
+}
+```
+
+## Integración mediante merge()
+
+Se utilizará `merge()` para relacionar ambas bases.
+
+Primero se guarda el orden original de los registros.
 
 ```{r}
 datos$ORDEN <- seq_len(nrow(datos))
 
+registrosOriginales <- nrow(datos)
+```
+
+Ahora se realiza la integración.
+
+```{r}
 datos <- merge(
   datos,
-  municipios[, c("CLAVE_ENT_MUN", "NOM_ENT", "NOM_MUN")],
+  municipios[, c(
+    "CLAVE_ENT_MUN",
+    "NOM_ENT",
+    "NOM_MUN"
+  )],
   by = "CLAVE_ENT_MUN",
   all.x = TRUE,
   sort = FALSE
 )
+```
 
+Se recupera el orden original.
+
+```{r}
 datos <- datos[order(datos$ORDEN), ]
 
 datos$ORDEN <- NULL
 ```
 
-## 3.3. Comprobación de la integración
+El argumento `all.x = TRUE` permite conservar todos los registros de personas, aunque algunos no encuentren correspondencia en el catálogo.
 
-Se revisa si existen registros sin correspondencia en el catálogo.
+## Comprobación de la integración
+
+Se verifica que la integración no haya aumentado el número de registros.
 
 ```{r}
-faltantes_entidad <- sum(is.na(datos$NOM_ENT))
-faltantes_municipio <- sum(is.na(datos$NOM_MUN))
+nrow(datos)
 
-faltantes_entidad
-faltantes_municipio
+registrosOriginales
+
+nrow(datos) == registrosOriginales
 ```
 
-Los resultados indican cuántos registros no encontraron correspondencia geográfica.
+El resultado esperado de la última instrucción es `TRUE`.
 
-## 3.4. Distribución geográfica de los registros
+También se revisa si existen registros sin correspondencia geográfica.
 
-Se cuentan los registros por entidad.
+```{r}
+faltantesEntidad <- sum(is.na(datos$NOM_ENT))
+
+faltantesMunicipio <- sum(is.na(datos$NOM_MUN))
+
+faltantesEntidad
+
+faltantesMunicipio
+```
+
+Estos resultados indican cuántos registros no encontraron correspondencia en el catálogo.
+
+## Distribución geográfica de los registros
+
+Se puede conocer cómo se distribuyen los registros por entidad federativa.
 
 ```{r}
 tablaEntidad <- as.data.frame(
   table(datos$NOM_ENT)
 )
 
-names(tablaEntidad) <- c("Entidad", "Registros")
+names(tablaEntidad) <- c(
+  "Entidad",
+  "Registros"
+)
+
+tablaEntidad <- tablaEntidad[
+  order(-tablaEntidad$Registros),
+]
 
 knitr::kable(
   tablaEntidad,
@@ -215,7 +448,10 @@ También se identifican los municipios representados.
 
 ```{r}
 tablaMunicipios <- as.data.frame(
-  table(datos$NOM_ENT, datos$NOM_MUN)
+  table(
+    datos$NOM_ENT,
+    datos$NOM_MUN
+  )
 )
 
 tablaMunicipios <- tablaMunicipios[
@@ -234,25 +470,55 @@ knitr::kable(
 )
 ```
 
-Esta integración permite identificar el origen geográfico de los registros. No se realizarán comparaciones detalladas por municipio debido al tamaño reducido de la muestra.
+**Pregunta de análisis:**
 
-# 4. Exploración y calidad de los datos
+¿Qué ventaja tiene integrar el catálogo geográfico con la base de personas?
 
-## 4.1. Variable EDAD
+**Respuesta orientativa:** permite complementar los códigos con nombres de entidades y municipios, facilitando la identificación y la interpretación de la información.
 
-Se convierte la edad a formato numérico. El código 999 se considera no especificado y se transforma en un valor faltante.
+La integración permite conocer el origen geográfico de los registros. Sin embargo, no se realizarán comparaciones detalladas por municipio debido al tamaño reducido de la muestra.
+
+# Exploración y calidad de los datos
+
+En esta etapa se revisan las variables que se utilizarán en el análisis.
+
+Es importante identificar los valores faltantes y los códigos especiales antes de realizar cálculos.
+
+## Exploración de la variable EDAD
+
+La variable `EDAD` contiene la edad de las personas en años cumplidos.
+
+Como se importó inicialmente como texto, es necesario convertirla a formato numérico.
 
 ```{r}
-datos$EDAD <- as.numeric(datos$EDAD)
+datos$EDAD <- suppressWarnings(
+  as.numeric(datos$EDAD)
+)
+```
 
+El código 999 se considera no especificado y se transforma en un valor faltante.
+
+```{r}
 datos$EDAD[datos$EDAD == 999] <- NA
+```
 
+Se obtiene un resumen estadístico.
+
+```{r}
 summary(datos$EDAD)
 ```
 
-## 4.2. Variable ASISTEN
+El resumen permite identificar valores mínimos, máximos, medianas y cuartiles.
 
-Se revisa la frecuencia de los códigos de asistencia escolar.
+**Pregunta de análisis:**
+
+¿Por qué es necesario convertir la edad a formato numérico?
+
+**Respuesta orientativa:** porque permite realizar operaciones matemáticas, obtener estadísticas descriptivas y construir grupos de edad.
+
+## Exploración de ASISTEN
+
+Se revisa la frecuencia de los códigos originales.
 
 ```{r}
 tablaAsistenOriginal <- table(
@@ -263,9 +529,11 @@ tablaAsistenOriginal <- table(
 tablaAsistenOriginal
 ```
 
-## 4.3. Variable CONACT
+Esto permite conocer cuántos registros corresponden a cada código.
 
-Se revisa la frecuencia de los códigos de condición de actividad económica.
+## Exploración de CONACT
+
+Se realiza el mismo procedimiento para la condición de actividad económica.
 
 ```{r}
 tablaConactOriginal <- table(
@@ -276,39 +544,76 @@ tablaConactOriginal <- table(
 tablaConactOriginal
 ```
 
-## 4.4. Valores faltantes
+**Pregunta de análisis:**
 
-Se revisan los valores faltantes de la base.
+¿Por qué es importante revisar los códigos originales antes de recodificar una variable?
+
+**Respuesta orientativa:** porque permite conocer las categorías existentes, identificar códigos especiales y evitar clasificaciones incorrectas.
+
+## Identificación de valores faltantes
+
+Se revisan los valores faltantes de las variables de la base.
 
 ```{r}
-faltantes <- colSums(is.na(datos))
+faltantes <- colSums(
+  is.na(datos)
+)
 
 faltantes[faltantes > 0]
 ```
 
-Los valores faltantes deben interpretarse considerando el universo de cada variable. Por ejemplo, `ASISTEN` no aplica a personas menores de tres años y `CONACT` no aplica a personas menores de 12 años.
+La función `is.na()` identifica los valores faltantes y `colSums()` permite contar cuántos existen en cada columna.
 
-# 5. Preparación de los datos
+Es importante considerar que no todos los valores faltantes representan errores.
 
-## 5.1. Recodificación de la asistencia escolar
+Por ejemplo:
 
-Se crea una variable descriptiva a partir de los códigos originales de `ASISTEN`.
+- `ASISTEN` no aplica a personas menores de tres años.
+- `CONACT` no aplica a personas menores de 12 años.
+
+Por ello, antes de eliminar registros es necesario considerar el universo de cada variable.
+
+# Preparación de los datos
+
+En esta etapa se transformarán las variables originales para facilitar su interpretación y posterior análisis.
+
+## Recodificación de la asistencia escolar
+
+La variable `ASISTEN` utiliza códigos numéricos almacenados como texto.
+
+Se creará una nueva variable llamada `asistencia` con categorías descriptivas.
 
 ```{r}
 datos$asistencia <- ifelse(
-  datos$ASISTEN == "1", "Sí",
+  datos$ASISTEN == "1",
+  "Sí",
   ifelse(
-    datos$ASISTEN == "3", "No",
+    datos$ASISTEN == "3",
+    "No",
     NA
   )
 )
 ```
 
-El código 9, correspondiente a no especificado, queda excluido del análisis.
+La nueva variable tendrá dos categorías:
 
-## 5.2. Recodificación de la condición de actividad
+- Sí.
+- No.
 
-Se agrupan los códigos de `CONACT` en tres categorías.
+El código 9 y los registros sin información válida quedarán como valores faltantes.
+
+Se revisa la transformación.
+
+```{r}
+table(
+  datos$asistencia,
+  useNA = "ifany"
+)
+```
+
+## Recodificación de la condición de actividad
+
+Se agruparán los códigos originales de `CONACT` en tres categorías.
 
 ```{r}
 datos$actividad <- ifelse(
@@ -318,7 +623,13 @@ datos$actividad <- ifelse(
     datos$CONACT == "30",
     "Desocupada",
     ifelse(
-      datos$CONACT %in% c("40", "50", "60", "70", "80"),
+      datos$CONACT %in% c(
+        "40",
+        "50",
+        "60",
+        "70",
+        "80"
+      ),
       "No económicamente activa",
       NA
     )
@@ -326,11 +637,30 @@ datos$actividad <- ifelse(
 )
 ```
 
-Los códigos 99 y cualquier otro código no contemplado quedan como valores faltantes para este análisis.
+Se revisa la nueva clasificación.
 
-## 5.3. Base para analizar asistencia escolar
+```{r}
+table(
+  datos$actividad,
+  useNA = "ifany"
+)
+```
 
-Se consideran las personas de tres años y más que tienen información válida de edad y asistencia.
+**Pregunta de análisis:**
+
+¿Qué ventaja tiene crear variables descriptivas a partir de códigos?
+
+**Respuesta orientativa:** facilita la interpretación de los resultados y permite trabajar con categorías comprensibles en tablas y gráficas.
+
+## Construcción de la base para analizar asistencia escolar
+
+Para estudiar la asistencia escolar se consideran las personas que cumplen las siguientes condiciones:
+
+- Tienen tres años o más.
+- Cuentan con una edad válida.
+- Tienen información válida de asistencia escolar.
+
+Se crea una nueva base llamada `datosEscolar`.
 
 ```{r}
 datosEscolar <- datos[
@@ -340,22 +670,57 @@ datosEscolar <- datos[
 ]
 ```
 
-Se construyen grupos de edad para facilitar la comparación.
+Se revisan sus dimensiones.
+
+```{r}
+dim(datosEscolar)
+```
+
+## Construcción de grupos de edad
+
+Para facilitar las comparaciones se agruparán las edades en cuatro categorías:
+
+| Grupo | Edad |
+|---|---|
+| 1 | 3 a 11 años |
+| 2 | 12 a 17 años |
+| 3 | 18 a 24 años |
+| 4 | 25 años o más |
+
+Se utilizará `cut()` para construir la variable `grupo_edad`.
 
 ```{r}
 datosEscolar$grupo_edad <- cut(
   datosEscolar$EDAD,
   breaks = c(2, 11, 17, 24, Inf),
-  labels = c("3 a 11", "12 a 17", "18 a 24", "25 o más"),
+  labels = c(
+    "3 a 11",
+    "12 a 17",
+    "18 a 24",
+    "25 o más"
+  ),
   right = TRUE
 )
-
-table(datosEscolar$grupo_edad)
 ```
 
-## 5.4. Base para analizar asistencia y actividad económica
+Se revisa la distribución de los grupos.
 
-Para relacionar las dos variables se consideran las personas de 12 años y más que tienen información válida de edad, asistencia y actividad.
+```{r}
+table(
+  datosEscolar$grupo_edad,
+  useNA = "ifany"
+)
+```
+
+## Construcción de la base para relacionar asistencia y actividad económica
+
+Para estudiar la relación entre asistencia escolar y condición de actividad económica se utilizarán únicamente personas de 12 años y más.
+
+Se consideran los registros que tienen información válida en las tres variables:
+
+- Edad.
+- Asistencia escolar.
+- Condición de actividad económica.
 
 ```{r}
 datosRelacion <- datos[
@@ -366,16 +731,31 @@ datosRelacion <- datos[
 ]
 ```
 
-Se revisa el número de registros que cumplen las condiciones.
+Se revisan las dimensiones de las dos bases de análisis.
 
 ```{r}
 nrow(datosEscolar)
+
 nrow(datosRelacion)
 ```
 
-# 6. Análisis descriptivo
+La primera base se utilizará para analizar la asistencia escolar según la edad.
 
-## 6.1. Distribución de la asistencia escolar
+La segunda se utilizará para comparar la condición de actividad económica según la asistencia escolar.
+
+**Pregunta de análisis:**
+
+¿Por qué se construyen dos bases de datos diferentes?
+
+**Respuesta orientativa:** porque cada análisis utiliza un universo distinto. La asistencia escolar se estudia desde los tres años, mientras que la condición de actividad económica se analiza desde los 12 años.
+
+# Análisis descriptivo
+
+Una vez preparadas las variables y seleccionados los registros, se puede comenzar el análisis.
+
+En esta etapa se utilizarán tablas de frecuencia y porcentajes para identificar cómo se distribuyen las categorías.
+
+## Distribución de la asistencia escolar
 
 Se calcula la frecuencia de personas que asisten y no asisten a la escuela.
 
@@ -387,7 +767,7 @@ tablaAsistencia <- table(
 tablaAsistencia
 ```
 
-Se calculan los porcentajes.
+Para conocer la proporción que representa cada categoría se utiliza `prop.table()`.
 
 ```{r}
 porcentajeAsistencia <- round(
@@ -398,9 +778,11 @@ porcentajeAsistencia <- round(
 porcentajeAsistencia
 ```
 
-## 6.2. Asistencia escolar según grupo de edad
+Se obtiene una distribución porcentual de la asistencia escolar.
 
-Se construye una tabla que relaciona los grupos de edad con la asistencia escolar.
+## Asistencia escolar según grupo de edad
+
+Se construye una tabla de contingencia para relacionar los grupos de edad con la asistencia escolar.
 
 ```{r}
 tablaEdad <- table(
@@ -411,20 +793,33 @@ tablaEdad <- table(
 tablaEdad
 ```
 
-Se calculan porcentajes por grupo de edad. Cada fila representa el 100% de las personas de ese grupo.
+Se calculan los porcentajes por grupo de edad.
 
 ```{r}
 porcentajeEdad <- round(
-  prop.table(tablaEdad, margin = 1) * 100,
+  prop.table(
+    tablaEdad,
+    margin = 1
+  ) * 100,
   2
 )
 
 porcentajeEdad
 ```
 
-## 6.3. Condición de actividad según asistencia escolar
+El argumento `margin = 1` indica que los porcentajes se calculan por filas.
 
-Se construye una tabla para comparar la condición de actividad económica entre quienes asisten y quienes no asisten a la escuela.
+Por lo tanto, cada grupo de edad representa el 100% de sus registros.
+
+**Pregunta de análisis:**
+
+¿Por qué es conveniente calcular porcentajes por grupo de edad y no solamente utilizar frecuencias?
+
+**Respuesta orientativa:** porque los grupos pueden tener cantidades diferentes de registros. Los porcentajes permiten comparar sus distribuciones independientemente de su tamaño.
+
+## Condición de actividad según asistencia escolar
+
+Se construye una tabla que relaciona la asistencia escolar con la condición de actividad económica.
 
 ```{r}
 tablaActividad <- table(
@@ -435,11 +830,14 @@ tablaActividad <- table(
 tablaActividad
 ```
 
-Se calculan porcentajes por condición de asistencia.
+Se calculan los porcentajes por categoría de asistencia.
 
 ```{r}
 porcentajeActividad <- round(
-  prop.table(tablaActividad, margin = 1) * 100,
+  prop.table(
+    tablaActividad,
+    margin = 1
+  ) * 100,
   2
 )
 
@@ -448,22 +846,45 @@ porcentajeActividad
 
 Cada fila representa el 100% de las personas de una categoría de asistencia.
 
-# 7. Visualización de los resultados
+Esto permite comparar cómo se distribuye la condición de actividad económica entre quienes asisten y quienes no asisten a la escuela.
 
-## 7.1. Asistencia escolar según grupo de edad
+**Pregunta de análisis:**
 
-Se utiliza una gráfica de barras apiladas al 100% para comparar la proporción de personas que asisten y no asisten a la escuela en cada grupo de edad.
+¿Qué información proporciona esta tabla que no podemos obtener fácilmente observando únicamente las frecuencias originales?
+
+**Respuesta orientativa:** permite comparar la distribución porcentual de las categorías de actividad económica entre ambos grupos de asistencia escolar.
+
+# Visualización de los resultados
+
+Las tablas permiten organizar y resumir la información, mientras que las gráficas facilitan la identificación de patrones y diferencias.
+
+Para esta etapa se utilizará `ggplot2`, paquete estudiado anteriormente en el curso.
 
 ```{r}
 library(ggplot2)
+```
 
+## Asistencia escolar según grupo de edad
+
+Se construirá una gráfica de barras apiladas al 100%.
+
+Este tipo de gráfica permite comparar la proporción de personas que asisten y no asisten a la escuela dentro de cada grupo de edad.
+
+```{r}
 ggplot(
   datosEscolar,
-  aes(x = grupo_edad, fill = asistencia)
+  aes(
+    x = grupo_edad,
+    fill = asistencia
+  )
 ) +
-  geom_bar(position = "fill") +
+  geom_bar(
+    position = "fill"
+  ) +
   scale_y_continuous(
-    labels = function(x) paste0(round(x * 100), "%")
+    labels = function(x) {
+      paste0(round(x * 100), "%")
+    }
   ) +
   labs(
     title = "Asistencia escolar según grupo de edad",
@@ -474,20 +895,33 @@ ggplot(
   theme_minimal()
 ```
 
-**Interpretación:** la gráfica permite observar cómo cambia la proporción de asistencia escolar entre los grupos de edad.
+**Interpretación:**
 
-## 7.2. Condición de actividad según asistencia escolar
+La gráfica permite observar cómo cambia la proporción de asistencia escolar entre los diferentes grupos de edad.
 
-Se utiliza otra gráfica de barras apiladas al 100% para comparar la condición de actividad económica.
+Es importante identificar en qué grupos se concentra una mayor proporción de personas que asisten y en cuáles aumenta la proporción de quienes no asisten.
+
+## Condición de actividad según asistencia escolar
+
+Se construirá una segunda gráfica de barras apiladas al 100%.
+
+El propósito es comparar la distribución de la condición de actividad económica entre quienes asisten y quienes no asisten a la escuela.
 
 ```{r}
 ggplot(
   datosRelacion,
-  aes(x = asistencia, fill = actividad)
+  aes(
+    x = asistencia,
+    fill = actividad
+  )
 ) +
-  geom_bar(position = "fill") +
+  geom_bar(
+    position = "fill"
+  ) +
   scale_y_continuous(
-    labels = function(x) paste0(round(x * 100), "%")
+    labels = function(x) {
+      paste0(round(x * 100), "%")
+    }
   ) +
   labs(
     title = "Condición de actividad según asistencia escolar",
@@ -498,42 +932,70 @@ ggplot(
   theme_minimal()
 ```
 
-**Interpretación:** la gráfica permite comparar la distribución de las categorías de actividad económica entre quienes asisten y quienes no asisten a la escuela.
+**Interpretación:**
 
-# 8. Conclusiones y limitaciones
+La gráfica permite comparar las proporciones de personas ocupadas, desocupadas y no económicamente activas entre quienes asisten y quienes no asisten a la escuela.
 
-## 8.1. Conclusiones
+Se debe observar qué categorías presentan mayores diferencias entre ambos grupos.
 
-A partir de las tablas y gráficas se deben describir los patrones observados en la muestra.
+**Pregunta de análisis:**
 
-Para redactar las conclusiones se recomienda responder:
+¿Qué ventaja ofrecen las gráficas frente a las tablas de frecuencias?
 
-- ¿Cómo cambia la asistencia escolar entre los grupos de edad?
-- ¿Qué diferencias se observan en la condición de actividad económica según la asistencia escolar?
-- ¿Qué resultados llaman más la atención?
-- ¿Qué información adicional sería útil para profundizar el análisis?
+**Respuesta orientativa:** permiten identificar visualmente patrones, diferencias y tendencias, facilitando la comparación entre categorías.
 
-Las conclusiones deben apoyarse en las frecuencias, porcentajes y gráficas generadas. No se deben afirmar relaciones causales.
+# Conclusiones y limitaciones
 
-## 8.2. Limitaciones
+## Conclusiones
 
-Este ejercicio utiliza una muestra pequeña de microdatos con fines didácticos. Por lo tanto:
+Una vez construidas las tablas y gráficas, corresponde interpretar los resultados y responder la pregunta inicial.
+
+Para elaborar las conclusiones se deben considerar los porcentajes obtenidos en las etapas anteriores.
+
+Se recomienda responder las siguientes preguntas:
+
+**1. ¿Cómo cambia la asistencia escolar entre los grupos de edad?**
+
+Respuesta orientativa: se debe identificar qué grupos presentan una mayor proporción de asistencia y en cuáles disminuye. La interpretación debe apoyarse en los porcentajes calculados.
+
+**2. ¿Qué diferencias se observan en la condición de actividad económica según la asistencia escolar?**
+
+Respuesta orientativa: se deben comparar las proporciones de población ocupada, desocupada y no económicamente activa entre quienes asisten y quienes no asisten a la escuela.
+
+**3. ¿Qué resultados llaman más la atención?**
+
+Respuesta orientativa: se deben destacar las diferencias más importantes observadas en las tablas y gráficas, utilizando los porcentajes correspondientes.
+
+**4. ¿Qué información adicional sería útil para profundizar el análisis?**
+
+Respuesta orientativa: podrían incorporarse otras variables, como sexo, nivel de escolaridad, entidad federativa o características del hogar.
+
+Las conclusiones definitivas deben redactarse utilizando los resultados reales generados al ejecutar el código.
+
+No se deben afirmar relaciones causales, ya que el ejercicio permite identificar asociaciones y diferencias descriptivas, pero no demostrar que una variable sea la causa de otra.
+
+## Limitaciones del análisis
+
+Este ejercicio utiliza una muestra pequeña de microdatos con fines didácticos.
+
+Por lo tanto, es necesario considerar las siguientes limitaciones:
 
 - Los resultados describen únicamente los registros incluidos en los archivos utilizados.
-- No representan a la población de México.
+- No representan estadísticamente a toda la población de México.
 - El número de registros por municipio es reducido.
-- Las variables tienen universos distintos, por lo que no todas las personas pueden incluirse en cada análisis.
+- Las variables tienen universos diferentes, por lo que no todas las personas pueden incluirse en cada análisis.
+- Los valores no especificados se excluyeron de los análisis correspondientes.
 - La asociación observada entre asistencia escolar y actividad económica no demuestra una relación causal.
 
-# 9. Referencias
+# Referencias
 
 Instituto Nacional de Estadística y Geografía (INEGI). Censo de Población y Vivienda 2020.
 
 Documentación consultada:
 
 - Diccionario de datos de la tabla Personas del Cuestionario Básico.
-- Descripción de la base de datos Cuestionario básico.
-- Cuestionario Básico del Censo 2020.
+- Descripción de la base de datos del Cuestionario Básico.
+- Cuestionario Básico del Censo de Población y Vivienda 2020.
 - Ficha de metadatos de la variable EDAD.
 - Ficha de metadatos de la variable ASISTEN.
 - Ficha de metadatos de la variable CONACT.
